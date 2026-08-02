@@ -1,0 +1,62 @@
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
+import { generateJournalSummary } from "@/lib/ai-coach";
+
+export async function GET(request: NextRequest) {
+  const memberId = request.nextUrl.searchParams.get("memberId");
+  if (!memberId) {
+    return NextResponse.json({ error: "memberId required" }, { status: 400 });
+  }
+
+  const entries = await prisma.journalEntry.findMany({
+    where: { memberId },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+    include: { session: true },
+  });
+
+  return NextResponse.json({ entries });
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const { memberId, sessionId, pitchScore, rhythmScore } = await request.json();
+
+    const previous = await prisma.journalEntry.findFirst({
+      where: { memberId },
+      orderBy: { createdAt: "desc" },
+      include: { session: true },
+    });
+
+    const prevScores = previous?.session
+      ? {
+          pitch: previous.session.pitchScore ?? 0,
+          rhythm: previous.session.rhythmScore ?? 0,
+        }
+      : undefined;
+
+    const { summary, highlights } = generateJournalSummary(
+      { pitch: pitchScore ?? 0, rhythm: rhythmScore ?? 0 },
+      prevScores
+    );
+
+    const pitchDelta = prevScores ? (pitchScore ?? 0) - prevScores.pitch : null;
+    const rhythmDelta = prevScores ? (rhythmScore ?? 0) - prevScores.rhythm : null;
+
+    const entry = await prisma.journalEntry.create({
+      data: {
+        memberId,
+        sessionId: sessionId || null,
+        summary,
+        highlights: JSON.stringify(highlights),
+        pitchDelta,
+        rhythmDelta,
+      },
+    });
+
+    return NextResponse.json({ entry, highlights });
+  } catch (error) {
+    console.error("Journal API error:", error);
+    return NextResponse.json({ error: "Failed to create journal entry" }, { status: 500 });
+  }
+}

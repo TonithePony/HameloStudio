@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Choir {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  members   Member[]
+  pieces    Piece[]
+  sessions  RehearsalSession[]
+}
+
+model Member {
+  id              String   @id @default(uuid())
+  name            String
+  email           String?  @unique
+  passwordHash    String?
+  voicePart       VoicePart
+  customVoicePart String?
+  choirId         String
+  choir           Choir    @relation(fields: [choirId], references: [id], onDelete: Cascade)
+  recordings      Recording[]
+  journalEntries  JournalEntry[]
+  createdAt       DateTime @default(now())
+}
+
+model Piece {
+  id          String   @id @default(uuid())
+  title       String
+  composer    String?
+  choirId     String
+  choir       Choir    @relation(fields: [choirId], references: [id], onDelete: Cascade)
+  musicXml    String?
+  tempo       Int      @default(120)
+  timeSignature String @default("4/4")
+  keySignature  String @default("C")
+  notes       Note[]
+  sessions    RehearsalSession[]
+  createdAt   DateTime @default(now())
+}
+
+model Note {
+  id       String    @id @default(uuid())
+  pieceId  String
+  piece    Piece     @relation(fields: [pieceId], references: [id], onDelete: Cascade)
+  voicePart VoicePart
+  pitch    String
+  startBeat Float
+  duration  Float
+  measure   Int
+}
+
+model RehearsalSession {
+  id              String   @id @default(uuid())
+  choirId         String
+  choir           Choir    @relation(fields: [choirId], references: [id], onDelete: Cascade)
+  pieceId         String?
+  piece           Piece?   @relation(fields: [pieceId], references: [id])
+  memberId        String?
+  title           String
+  pitchScore      Float?
+  rhythmScore     Float?
+  pitchAnalysis   String?
+  rhythmAnalysis  String?
+  coachFeedback   String?
+  patterns        String?
+  durationSeconds Int?
+  createdAt       DateTime @default(now())
+  recordings      Recording[]
+  journalEntries  JournalEntry[]
+}
+
+model Recording {
+  id        String   @id @default(uuid())
+  sessionId String
+  session   RehearsalSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  audioData String?
+  offsetMs  Int      @default(0)
+  voicePart VoicePart
+  createdAt DateTime @default(now())
+}
+
+model JournalEntry {
+  id          String   @id @default(uuid())
+  memberId    String
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  sessionId   String?
+  session     RehearsalSession? @relation(fields: [sessionId], references: [id])
+  summary     String
+  highlights  String
+  improvements String?
+  pitchDelta  Float?
+  rhythmDelta Float?
+  createdAt   DateTime @default(now())
+}
+
+enum VoicePart {
+  SOPRANO
+  ALTO
+  TENOR
+  BASS
+}

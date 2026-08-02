@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f0a1a;
+  --foreground: #f3f4f6;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-choir-300 via-choir-400 to-choir-500 bg-clip-text text-transparent;
+  }
+
+  .text-gray-100,
+  .text-gray-200,
+  .text-gray-300,
+  .text-gray-400,
+  .text-gray-500,
+  .text-gray-600,
+  .text-gray-700,
+  .text-gray-800,
+  .text-gray-900 {
+    color: #ffffff;
+  }
+
+  .text-xs {
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .text-sm {
+    font-size: 19px;
+    line-height: 25px;
+  }
+
+  [class~="text-[9px]"] {
+    font-size: 14px;
+  }
+
+  [class~="text-[10px]"] {
+    font-size: 15px;
+  }
+}

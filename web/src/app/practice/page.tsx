@@ -1,0 +1,598 @@
+"use client";
+
+import { useState, useRef, useCallback, useEffect, useMemo, type KeyboardEvent } from "react";
+import { Mic, Square, Sparkles, Timer, Music, Minus, Plus, Play } from "lucide-react";
+import { Card, Button } from "@/components/ui";
+import { PitchVisualizer, ScoreRing } from "@/components/pitch-visualizer";
+import {
+  createPitchMonitor,
+  analyzePitchFromBuffer,
+  decodeAudioFile,
+  type PitchAnalysisResult,
+} from "@/lib/pitch-analysis";
+import { analyzeRhythm, Metronome, type RhythmAnalysisResult } from "@/lib/rhythm-analysis";
+import {
+  DEMO_SCORE,
+  getNotesForPart,
+  notesToTargets,
+  AudioRecorder,
+  DemoPianoPlayer,
+} from "@/lib/audio-engine";
+import { VOICE_PARTS, VOICE_LABELS, type VoicePart, formatPercent } from "@/lib/utils";
+
+const MIN_TEMPO = 40;
+const MAX_TEMPO = 240;
+const TEMPO_STEP = 1;
+const DEFAULT_PART_VOLUMES: Record<VoicePart, number> = {
+  SOPRANO: 100,
+  ALTO: 100,
+  TENOR: 100,
+  BASS: 100,
+};
+
+function formatPlaybackTime(seconds: number) {
+  const clamped = Math.max(0, seconds);
+  const mins = Math.floor(clamped / 60);
+  const secs = Math.floor(clamped % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+export default function PracticePage() {
+  const [voicePart, setVoicePart] = useState<VoicePart>("SOPRANO");
+  const [isMonitoring, setIsMonitoring] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [frequency, setFrequency] = useState(0);
+  const [clarity, setClarity] = useState(0);
+  const [pitchResult, setPitchResult] = useState<PitchAnalysisResult | null>(null);
+  const [rhythmResult, setRhythmResult] = useState<RhythmAnalysisResult | null>(null);
+  const [coachFeedback, setCoachFeedback] = useState<string | null>(null);
+  const [loadingCoach, setLoadingCoach] = useState(false);
+  const [metronomeOn, setMetronomeOn] = useState(false);
+  const [tempo, setTempo] = useState(100);
+  const [tempoInput, setTempoInput] = useState("100");
+  const [partVolumes, setPartVolumes] = useState(DEFAULT_PART_VOLUMES);
+  const [demoPlaying, setDemoPlaying] = useState(false);
+  const [demoProgress, setDemoProgress] = useState(0);
+
+  const monitorRef = useRef<ReturnType<typeof createPitchMonitor> | null>(null);
+  const recorderRef = useRef(new AudioRecorder());
+  const metronomeRef = useRef(new Metronome());
+  const demoPlayerRef = useRef(new DemoPianoPlayer());
+  const demoRafRef = useRef<number | null>(null);
+  const scrubbingRef = useRef(false);
+
+  const partNotes = getNotesForPart(DEMO_SCORE, voicePart);
+  const targets = notesToTargets(partNotes, tempo);
+  const demoDuration = useMemo(() => {
+    const lastBeat = Math.max(
+      ...DEMO_SCORE.map((note) => note.startBeat + note.duration)
+    );
+    return (lastBeat * 60) / tempo;
+  }, [tempo]);
+
+  const stopDemoProgressLoop = () => {
+    if (demoRafRef.current !== null) {
+      cancelAnimationFrame(demoRafRef.current);
+      demoRafRef.current = null;
+    }
+  };
+
+  const startDemoProgressLoop = () => {
+    stopDemoProgressLoop();
+    const tick = () => {
+      if (!scrubbingRef.current) {
+        setDemoProgress(demoPlayerRef.current.getCurrentTime());
+      }
+      if (demoPlayerRef.current.isPlaying()) {
+        demoRafRef.current = requestAnimationFrame(tick);
+      } else {
+        demoRafRef.current = null;
+      }
+    };
+    demoRafRef.current = requestAnimationFrame(tick);
+  };
+
+  useEffect(() => {
+    return () => {
+      monitorRef.current?.stop();
+      metronomeRef.current.stop();
+      demoPlayerRef.current.stop();
+      stopDemoProgressLoop();
+    };
+  }, []);
+
+  const toggleMonitor = async () => {
+    if (isMonitoring) {
+      monitorRef.current?.stop();
+      setIsMonitoring(false);
+    } else {
+      monitorRef.current = createPitchMonitor((freq, clr) => {
+        setFrequency(freq);
+        setClarity(clr);
+      });
+      await monitorRef.current.start();
+      setIsMonitoring(true);
+    }
+  };
+
+  const toggleMetronome = () => {
+    if (metronomeOn) {
+      metronomeRef.current.stop();
+      setMetronomeOn(false);
+    } else {
+      metronomeRef.current.start(tempo);
+      setMetronomeOn(true);
+    }
+  };
+
+  const applyTempo = (next: number) => {
+    setTempo((prev) => {
+      if (next === prev) return prev;
+      if (metronomeOn) {
+        metronomeRef.current.start(next);
+      }
+      return next;
+    });
+    setTempoInput(String(next));
+  };
+
+  const adjustTempo = (delta: number) => {
+    applyTempo(Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, tempo + delta)));
+  };
+
+  const handleTempoInputChange = (value: string) => {
+    setTempoInput(value);
+
+    if (!/^\d+$/.test(value)) return;
+
+    const parsed = Number(value);
+    if (parsed < MIN_TEMPO || parsed > MAX_TEMPO) return;
+
+    applyTempo(parsed);
+  };
+
+  const handleTempoInputBlur = () => {
+    setTempoInput(String(tempo));
+  };
+
+  const handleTempoInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.currentTarget.blur();
+    }
+  };
+
+  const toggleDemoPlayback = async () => {
+    const player = demoPlayerRef.current;
+
+    if (player.isPlaying()) {
+      await player.pause();
+      stopDemoProgressLoop();
+      setDemoProgress(player.getCurrentTime());
+      setDemoPlaying(false);
+      return;
+    }
+
+    if (player.isPaused()) {
+      await player.resume();
+      setDemoPlaying(true);
+      startDemoProgressLoop();
+      return;
+    }
+
+    await player.play(DEMO_SCORE, tempo, partVolumes, demoProgress, () => {
+      stopDemoProgressLoop();
+      setDemoPlaying(false);
+      setDemoProgress(0);
+    });
+    setDemoPlaying(true);
+    startDemoProgressLoop();
+  };
+
+  const handleDemoSeek = async (value: number) => {
+    const next = Math.max(0, Math.min(demoDuration, value));
+    setDemoProgress(next);
+    await demoPlayerRef.current.seek(next);
+    if (demoPlayerRef.current.isPlaying()) {
+      startDemoProgressLoop();
+    }
+  };
+
+  const changePartVolume = (part: VoicePart, volume: number) => {
+    setPartVolumes((current) => ({ ...current, [part]: volume }));
+    demoPlayerRef.current.setPartVolume(part, volume);
+  };
+
+  const handleRecord = async () => {
+    if (isRecording) {
+      setIsRecording(false);
+      const blob = await recorderRef.current.stop();
+      const buffer = await decodeAudioFile(blob);
+      const pitch = analyzePitchFromBuffer(buffer, targets);
+      const rhythm = analyzeRhythm(buffer, tempo);
+      setPitchResult(pitch);
+      setRhythmResult(rhythm);
+      await fetchCoachFeedback(pitch, rhythm);
+    } else {
+      setPitchResult(null);
+      setRhythmResult(null);
+      setCoachFeedback(null);
+      await recorderRef.current.start();
+      setIsRecording(true);
+    }
+  };
+
+  const fetchCoachFeedback = async (
+    pitch: PitchAnalysisResult,
+    rhythm: RhythmAnalysisResult
+  ) => {
+    setLoadingCoach(true);
+    try {
+      const res = await fetch("/api/coach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pieceTitle: "Star Spangled Banner (Measure 1-2)",
+          voicePart: VOICE_LABELS[voicePart],
+          pitchAnalysis: pitch,
+          rhythmAnalysis: rhythm,
+          choirId: await getChoirId(),
+          memberId: await getMemberId(),
+        }),
+      });
+      const data = await res.json();
+      setCoachFeedback(data.feedback);
+
+      if (data.sessionId) {
+        await fetch("/api/journal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            memberId: await getMemberId(),
+            sessionId: data.sessionId,
+            pitchScore: pitch.accuracy,
+            rhythmScore: rhythm.rhythmScore,
+          }),
+        });
+      }
+    } catch {
+      setCoachFeedback("Unable to reach the vocal coach. Please try again.");
+    } finally {
+      setLoadingCoach(false);
+    }
+  };
+
+  const getChoirId = useCallback(async () => {
+    const res = await fetch("/api/choir");
+    const data = await res.json();
+    return data.choir?.id;
+  }, []);
+
+  const getMemberId = useCallback(async () => {
+    const res = await fetch("/api/choir");
+    const data = await res.json();
+    return data.choir?.members?.find(
+      (m: { email: string }) => m.email === "demo@choirmind.local"
+    )?.id;
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 animate-fade-in">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-white">Practice Room</h1>
+        <p className="mt-2 text-gray-400">
+          Intelligent pitch analysis, rhythm coaching, and AI vocal guidance
+        </p>
+      </div>
+
+      <div className="mb-6 flex flex-wrap gap-4">
+        <div className="flex items-center gap-2">
+          <Music className="h-4 w-4 text-gray-400" />
+          <span className="text-sm text-gray-400">Voice part:</span>
+          <select
+            value={voicePart}
+            onChange={(e) => setVoicePart(e.target.value as VoicePart)}
+            className="rounded-lg border border-stage-border bg-stage-card px-3 py-1.5 text-sm text-white"
+          >
+            {VOICE_PARTS.map((p) => (
+              <option key={p} value={p}>
+                {VOICE_LABELS[p]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant={metronomeOn ? "primary" : "secondary"}
+            size="sm"
+            onClick={toggleMetronome}
+          >
+            <Timer className="h-4 w-4" />
+            Metronome
+          </Button>
+          <div className="flex items-center rounded-lg border border-stage-border bg-stage-card">
+            <button
+              type="button"
+              aria-label="Decrease tempo"
+              disabled={tempo <= MIN_TEMPO}
+              onClick={() => adjustTempo(-TEMPO_STEP)}
+              className="flex h-8 w-8 items-center justify-center text-gray-300 transition-colors hover:bg-stage-border hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-300"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <div className="flex min-w-[5.25rem] items-center justify-center gap-1 px-1">
+              <input
+                type="text"
+                inputMode="numeric"
+                aria-label="Metronome tempo"
+                value={tempoInput}
+                onChange={(e) => handleTempoInputChange(e.target.value)}
+                onBlur={handleTempoInputBlur}
+                onKeyDown={handleTempoInputKeyDown}
+                className="w-10 bg-transparent text-center text-sm font-medium tabular-nums text-white outline-none"
+              />
+              <span className="text-sm font-medium text-gray-400">BPM</span>
+            </div>
+            <button
+              type="button"
+              aria-label="Increase tempo"
+              disabled={tempo >= MAX_TEMPO}
+              onClick={() => adjustTempo(TEMPO_STEP)}
+              className="flex h-8 w-8 items-center justify-center text-gray-300 transition-colors hover:bg-stage-border hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-300"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid items-stretch gap-6 lg:grid-cols-2">
+        <Card
+          title="Live Pitch Monitor"
+          description="Real-time intonation feedback"
+          className="h-full"
+        >
+          <PitchVisualizer
+            frequency={frequency}
+            clarity={clarity}
+            targetNote={partNotes[0]?.pitch}
+          />
+          <div className="mt-4 flex gap-3">
+            <Button
+              variant={isMonitoring ? "danger" : "primary"}
+              onClick={toggleMonitor}
+            >
+              <Mic className="h-4 w-4" />
+              {isMonitoring ? "Stop Monitor" : "Start Monitor"}
+            </Button>
+            <Button
+              variant={isRecording ? "danger" : "secondary"}
+              onClick={handleRecord}
+            >
+              {isRecording ? (
+                <>
+                  <Square className="h-4 w-4" /> Stop Recording
+                </>
+              ) : (
+                <>
+                  <Mic className="h-4 w-4" /> Record Passage
+                </>
+              )}
+            </Button>
+          </div>
+          {isRecording && (
+            <p className="mt-3 animate-pulse-soft text-sm text-red-400">
+              Recording… sing the demo melody for your part
+            </p>
+          )}
+        </Card>
+
+        <div className="grid gap-6 lg:grid-rows-2">
+          <Card title="Hear your demo" className="h-full">
+            <div className="mb-4 flex items-center gap-3">
+              <Button onClick={toggleDemoPlayback} size="sm">
+                {demoPlaying ? (
+                  <>
+                    <Square className="h-4 w-4" />
+                    Pause
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-4 w-4" />
+                    Play
+                  </>
+                )}
+              </Button>
+              <div className="min-w-0 flex-1">
+                <input
+                  type="range"
+                  min={0}
+                  max={demoDuration || 1}
+                  step={0.01}
+                  value={Math.min(demoProgress, demoDuration || 1)}
+                  aria-label="Song progress"
+                  onPointerDown={() => {
+                    scrubbingRef.current = true;
+                  }}
+                  onChange={(e) => setDemoProgress(Number(e.target.value))}
+                  onPointerUp={(e) => {
+                    scrubbingRef.current = false;
+                    void handleDemoSeek(Number(e.currentTarget.value));
+                  }}
+                  onPointerCancel={() => {
+                    scrubbingRef.current = false;
+                  }}
+                  onKeyUp={(e) => {
+                    void handleDemoSeek(Number(e.currentTarget.value));
+                  }}
+                  className="h-4 w-full cursor-pointer accent-choir-500"
+                />
+                <div className="mt-1 flex justify-between text-[10px] tabular-nums text-gray-500">
+                  <span>{formatPlaybackTime(demoProgress)}</span>
+                  <span>{formatPlaybackTime(demoDuration)}</span>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-2">
+              {VOICE_PARTS.map((part) => (
+                <div
+                  key={part}
+                  className="grid grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] items-start gap-3"
+                >
+                  <label
+                    htmlFor={`demo-volume-${part}`}
+                    className="pt-0.5 text-sm text-gray-300"
+                  >
+                    {VOICE_LABELS[part]}
+                  </label>
+                  <div>
+                    <input
+                      id={`demo-volume-${part}`}
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="20"
+                      value={partVolumes[part]}
+                      onChange={(e) => changePartVolume(part, Number(e.target.value))}
+                      aria-label={`${VOICE_LABELS[part]} volume`}
+                      className="h-4 w-full cursor-pointer accent-choir-500"
+                    />
+                    <div className="flex justify-between text-[9px] leading-none text-gray-500">
+                      {[0, 20, 40, 60, 80, 100].map((tick) => (
+                        <span key={tick}>{tick}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <span className="pt-0.5 text-right text-xs tabular-nums text-gray-400">
+                    {partVolumes[part]}%
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <Card
+            title="Your Score"
+            description="Star Spangled Banner (Measure 1-2)"
+            className="h-full"
+          >
+            {pitchResult ? (
+              <div className="space-y-6">
+                <div className="flex justify-around">
+                  <div className="relative">
+                    <ScoreRing
+                      value={pitchResult.accuracy}
+                      label="Pitch"
+                      color="#a78bfa"
+                    />
+                  </div>
+                  <div className="relative">
+                    <ScoreRing
+                      value={rhythmResult?.rhythmScore ?? 0}
+                      label="Rhythm"
+                      color="#60a5fa"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div className="rounded-lg bg-stage-dark/50 p-3">
+                    <p className="text-xs text-gray-400">Avg deviation</p>
+                    <p className="text-lg font-semibold text-white">
+                      {pitchResult.avgCentsDeviation.toFixed(0)}¢
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-stage-dark/50 p-3">
+                    <p className="text-xs text-gray-400">Stability</p>
+                    <p className="text-lg font-semibold text-white">
+                      {formatPercent(pitchResult.stability)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex h-48 items-center justify-center text-gray-500">
+                Record a passage to see your analysis
+              </div>
+            )}
+          </Card>
+        </div>
+      </div>
+
+      {pitchResult && pitchResult.patterns.length > 0 && (
+        <Card title="Pattern Recognition" className="mt-6">
+          <div className="space-y-3">
+            {pitchResult.patterns.map((p, i) => (
+              <div
+                key={i}
+                className="rounded-lg border border-stage-border bg-stage-dark/50 p-4"
+              >
+                <div className="flex items-center gap-2">
+                  {p.severity === "low" ? (
+                    <span
+                      aria-label="low severity"
+                      className="inline-block rounded bg-yellow-500/20 px-2 py-0.5 text-xs font-bold text-yellow-300"
+                    >
+                      low
+                    </span>
+                  ) : (
+                    <span
+                      className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${
+                        p.severity === "high"
+                          ? "bg-red-500/20 text-red-400"
+                          : "bg-amber-500/20 text-amber-400"
+                      }`}
+                    >
+                      {p.severity}
+                    </span>
+                  )}
+                  <span className="inline-block rounded bg-stage-border/50 px-2 py-0.5 text-xs font-bold text-white">
+                    {p.type.replace(/_/g, " ")}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-gray-100">
+                  {p.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {rhythmResult && rhythmResult.issues.length > 0 && (
+        <Card title="Rhythm & Timing" className="mt-6">
+          <div className="space-y-3">
+            {rhythmResult.issues.map((issue, i) => (
+              <div
+                key={i}
+                className="rounded-lg border border-stage-border bg-stage-dark/50 p-4"
+              >
+                <p className="text-sm text-gray-300">{issue.description}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      <Card
+        title="AI Vocal Coach"
+        description="Personalized conductor-style guidance"
+        className="mt-6"
+      >
+        {loadingCoach ? (
+          <div className="flex items-center gap-3 text-gray-400">
+            <Sparkles className="h-5 w-5 animate-pulse text-choir-400" />
+            Preparing your feedback…
+          </div>
+        ) : coachFeedback ? (
+          <div className="whitespace-pre-wrap text-gray-300 leading-relaxed">
+            {coachFeedback}
+          </div>
+        ) : (
+          <p className="text-gray-500">
+            Complete a recording to receive personalized rehearsal guidance from your AI
+            vocal coach.
+          </p>
+        )}
+      </Card>
+    </div>
+  );
+}
