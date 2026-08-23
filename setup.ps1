@@ -1,4 +1,4 @@
-# ChoirMind one-shot environment setup (Windows PowerShell)
+# Hamelo Studio one-shot environment setup (Windows PowerShell)
 # Usage: .\setup.ps1
 # Optional: $env:OPENAI_API_KEY = "sk-..."; .\setup.ps1
 
@@ -15,7 +15,7 @@ function Write-Fail($msg) { Write-Host "✗ $msg" -ForegroundColor Red; exit 1 }
 
 Write-Host ""
 Write-Host "╔══════════════════════════════════════╗"
-Write-Host "║     ChoirMind Environment Setup      ║"
+Write-Host "║    Hamelo Studio Environment Setup   ║"
 Write-Host "╚══════════════════════════════════════╝"
 Write-Host ""
 

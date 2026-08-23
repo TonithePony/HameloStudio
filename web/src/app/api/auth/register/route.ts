@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
 
     let choir = await prisma.choir.findFirst({ orderBy: { createdAt: "asc" } });
     if (!choir) {
-      choir = await prisma.choir.create({ data: { name: "ChoirMind Community" } });
+      choir = await prisma.choir.create({ data: { name: "Hamelo Studio Community" } });
     }
 
     const member = await prisma.member.create({

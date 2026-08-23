@@ -23,7 +23,7 @@ async function main() {
       { name: "Olivia P", voicePart: "ALTO" as const, email: "olivia@demo.local" },
       { name: "James B", voicePart: "TENOR" as const, email: "james@demo.local" },
       { name: "Marcus D", voicePart: "BASS" as const, email: "marcus@demo.local" },
-      { name: "Demo ChoirMind", voicePart: "SOPRANO" as const, email: "demo@choirmind.local" },
+      { name: "Demo Hamelo Studio", voicePart: "SOPRANO" as const, email: "demo@hamelostudio.local" },
     ].map((m) =>
       prisma.member.create({
         data: { ...m, choirId: choir.id },
@@ -53,7 +53,7 @@ async function main() {
     })),
   });
 
-  const demoMember = members.find((m) => m.email === "demo@choirmind.local")!;
+  const demoMember = members.find((m) => m.email === "demo@hamelostudio.local")!;
 
   const sessions = [
     { pitch: 0.72, rhythm: 0.68, daysAgo: 14 },

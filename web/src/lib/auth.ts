@@ -2,11 +2,11 @@ import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { prisma } from "./db";
 
-const SESSION_COOKIE = "choirmind_session";
+const SESSION_COOKIE = "hamelo_studio_session";
 const SESSION_DAYS = 30;
 
 function authSecret() {
-  return process.env.AUTH_SECRET || process.env.DATABASE_URL || "choirmind-dev-secret";
+  return process.env.AUTH_SECRET || process.env.DATABASE_URL || "hamelo-studio-dev-secret";
 }
 
 export function hashPassword(password: string): string {

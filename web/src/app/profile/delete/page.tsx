@@ -57,7 +57,7 @@ export default function DeleteAccountPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">Delete my account</h1>
         <p className="mt-2 text-gray-400">
-          This permanently removes your ChoirMind account and related practice data.
+          This permanently removes your Hamelo Studio account and related practice data.
         </p>
       </div>
 

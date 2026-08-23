@@ -52,7 +52,7 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-lg px-4 py-8 animate-fade-in">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">My Profile</h1>
-        <p className="mt-2 text-gray-400">Your ChoirMind account details</p>
+        <p className="mt-2 text-gray-400">Your Hamelo Studio account details</p>
       </div>
 
       <Card>

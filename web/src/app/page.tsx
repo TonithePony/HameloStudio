@@ -66,19 +66,23 @@ export default function HomePage() {
   return (
     <div className="animate-fade-in">
       {/* Hero */}
-      <section className="relative overflow-hidden px-4 py-24 md:py-32">
-        <div className="absolute inset-0 bg-gradient-to-b from-choir-950/50 to-transparent" />
-        <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-choir-600/20 blur-3xl" />
+      <section
+        className="relative min-h-[48rem] overflow-hidden md:min-h-[64rem]"
+        aria-label="Hamelo Studio"
+      >
+        <div
+          className="absolute inset-0 origin-center animate-hero-reveal bg-cover bg-center bg-no-repeat motion-reduce:animate-none"
+          style={{ backgroundImage: "url('/Firefly.jpg')" }}
+        />
+      </section>
 
-        <div className="relative mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-choir-400">
+      <section className="px-4 py-16">
+        <div className="mx-auto w-full max-w-4xl text-center">
+          <p className="text-sm font-medium uppercase tracking-widest text-choir-400">
             AI-Powered Choir Rehearsal
           </p>
           <h1 className="font-display leading-tight">
-            <span className="block text-6xl font-extrabold text-center text-white md:text-7xl">
-              ChoirMind
-            </span>
-            <span className="text-gradient mt-3 block text-3xl font-bold md:text-4xl">
+            <span className="text-gradient block text-3xl font-bold md:text-4xl">
               Helping Every Singer Find Their Voice
             </span>
           </h1>
@@ -102,7 +106,7 @@ export default function HomePage() {
             Our Philosophy
           </h2>
           <blockquote className="font-display text-2xl italic text-gray-300 md:text-3xl">
-            "This is an AI solving problems created by generative AI music. ChoirMind
+            "This is an AI solving problems created by generative AI music. Hamelo Studio
             protects authentic human voices in the AI era."
           </blockquote>
         </div>

@@ -188,7 +188,7 @@ export default function VirtualChoirPage() {
             {
               step: "2",
               title: "Synchronize",
-              desc: "ChoirMind aligns timing and balances levels automatically",
+              desc: "Hamelo Studio aligns timing and balances levels automatically",
             },
             {
               step: "3",

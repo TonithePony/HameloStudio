@@ -178,7 +178,7 @@ export default function EditProfilePage() {
 
       <Card className="mt-6">
         <p className="mb-4 text-sm text-gray-100">
-          Permanently remove your account and practice history from ChoirMind.
+          Permanently remove your account and practice history from Hamelo Studio.
         </p>
         <Button
           type="button"

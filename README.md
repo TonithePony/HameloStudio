@@ -1,8 +1,8 @@
-# ChoirMind
+# Hamelo Studio
 
 **Helping Every Singer Find Their Voice Through Artificial Intelligence**
 
-ChoirMind is an AI-powered choir rehearsal and music education platform that transforms AI from an evaluation tool into an educational partner — helping singers grow with confidence while preserving the collaborative spirit of ensemble music.
+Hamelo Studio is an AI-powered choir rehearsal and music education platform that transforms AI from an evaluation tool into an educational partner — helping singers grow with confidence while preserving the collaborative spirit of ensemble music.
 
 ## Features
 
@@ -77,7 +77,7 @@ cd backend && source venv/bin/activate && uvicorn main:app --reload --port 8000
 # → http://localhost:8000/health (health check)
 ```
 
-> **Note:** Port 8000 is an API server, not a web page. Open `/docs` or `/health` — not the bare root URL before the fix. The main ChoirMind UI is at **http://localhost:3000**.
+> **Note:** Port 8000 is an API server, not a web page. Open `/docs` or `/health` — not the bare root URL before the fix. The main Hamelo Studio UI is at **http://localhost:3000**.
 
 ### Troubleshooting port 8000
 
@@ -95,12 +95,12 @@ If `http://localhost:8000` doesn't work:
    ```bash
    curl http://localhost:8000/health
    ```
-   Expected: `{"status":"ok","service":"choirmind-analysis"}`
+   Expected: `{"status":"ok","service":"hamelo-studio-analysis"}`
 
 3. **Use the correct URLs:**
    | URL | Purpose |
    |-----|---------|
-   | http://localhost:3000 | Main ChoirMind app |
+   | http://localhost:3000 | Main Hamelo Studio app |
    | http://localhost:8000/docs | Analysis API documentation |
    | http://localhost:8000/health | Backend health check |
 
@@ -122,7 +122,7 @@ ANALYSIS_API_URL=http://localhost:8000  # Optional: Python analysis backend
 ## Project Structure
 
 ```
-choirmind/
+hamelo-studio/
 ├── web/                 # Next.js frontend + API routes
 │   ├── prisma/          # Database schema
 │   └── src/

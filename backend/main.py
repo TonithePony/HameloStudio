@@ -1,4 +1,4 @@
-"""ChoirMind audio analysis service — pitch and rhythm analysis."""
+"""Hamelo Studio audio analysis service — pitch and rhythm analysis."""
 
 import io
 import tempfile
@@ -13,7 +13,7 @@ from analysis.pitch import analyze_pitch
 from analysis.rhythm import analyze_rhythm
 
 app = FastAPI(
-    title="ChoirMind Analysis API",
+    title="Hamelo Studio Analysis API",
     description="Deep-learning-ready pitch and rhythm analysis for choir rehearsal",
     version="0.1.0",
 )
@@ -29,7 +29,7 @@ app.add_middleware(
 @app.get("/")
 def root() -> dict[str, str]:
     return {
-        "service": "ChoirMind Analysis API",
+        "service": "Hamelo Studio Analysis API",
         "status": "running",
         "docs": "http://localhost:8000/docs",
         "health": "http://localhost:8000/health",
@@ -38,7 +38,7 @@ def root() -> dict[str, str]:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "choirmind-analysis"}
+    return {"status": "ok", "service": "hamelo-studio-analysis"}
 
 
 @app.post("/analyze")

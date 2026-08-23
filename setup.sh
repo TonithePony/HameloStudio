@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ChoirMind one-shot environment setup
+# Hamelo Studio one-shot environment setup
 # Usage: ./setup.sh
 # Optional: OPENAI_API_KEY=sk-... ./setup.sh
 
@@ -55,7 +55,7 @@ set_openai_key_in_env() {
 
 echo ""
 echo "╔══════════════════════════════════════╗"
-echo "║     ChoirMind Environment Setup      ║"
+echo "║    Hamelo Studio Environment Setup   ║"
 echo "╚══════════════════════════════════════╝"
 echo ""
 

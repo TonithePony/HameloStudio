@@ -31,6 +31,7 @@ const config: Config = {
       animation: {
         "pulse-soft": "pulse-soft 2s ease-in-out infinite",
         "fade-in": "fade-in 0.5s ease-out",
+        "hero-reveal": "hero-reveal 14s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
       keyframes: {
         "pulse-soft": {
@@ -40,6 +41,18 @@ const config: Config = {
         "fade-in": {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "hero-reveal": {
+          "0%": {
+            opacity: "0",
+            transform: "scale(1.14)",
+            clipPath: "inset(46% 38%)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "scale(1)",
+            clipPath: "inset(0)",
+          },
         },
       },
     },

@@ -271,7 +271,7 @@ export default function PracticePage() {
     const res = await fetch("/api/choir");
     const data = await res.json();
     return data.choir?.members?.find(
-      (m: { email: string }) => m.email === "demo@choirmind.local"
+      (m: { email: string }) => m.email === "demo@hamelostudio.local"
     )?.id;
   }, []);
 

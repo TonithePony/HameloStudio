@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ChoirMind — AI-Powered Choir Rehearsal",
+  title: "Hamelo Studio — AI-Powered Choir Rehearsal",
   description:
     "Helping every singer find their voice through artificial intelligence. Intelligent pitch analysis, rhythm coaching, and personalized vocal guidance.",
 };

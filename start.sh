@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start ChoirMind web app + analysis backend together
+# Start Hamelo Studio web app + analysis backend together
 # Usage: ./start.sh
 
 set -euo pipefail
@@ -25,7 +25,7 @@ if [ ! -d "$WEB/node_modules" ]; then
   exit 1
 fi
 
-echo "Starting ChoirMind…"
+echo "Starting Hamelo Studio…"
 echo "  Web: http://localhost:3000"
 
 if [ -d "$BACKEND/venv" ]; then

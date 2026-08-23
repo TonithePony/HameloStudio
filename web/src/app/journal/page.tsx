@@ -28,7 +28,7 @@ export default function JournalPage() {
       const choirRes = await fetch("/api/choir");
       const choirData = await choirRes.json();
       const memberId = choirData.choir?.members?.find(
-        (m: { email: string }) => m.email === "demo@choirmind.local"
+        (m: { email: string }) => m.email === "demo@hamelostudio.local"
       )?.id;
 
       if (memberId) {

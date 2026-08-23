@@ -66,7 +66,7 @@ export function Navbar() {
             <Music className="h-5 w-5 text-white" />
           </div>
           <span className="font-display text-xl font-semibold text-white">
-            ChoirMind
+            Hamelo Studio
           </span>
         </Link>
 

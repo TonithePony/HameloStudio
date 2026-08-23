@@ -1,4 +1,4 @@
-# Start ChoirMind web app + analysis backend together (Windows)
+# Start Hamelo Studio web app + analysis backend together (Windows)
 # Usage: .\start.ps1
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -10,7 +10,7 @@ if (-not (Test-Path (Join-Path $Web "node_modules")) -or -not (Test-Path (Join-P
     exit 1
 }
 
-Write-Host "Starting ChoirMind…"
+Write-Host "Starting Hamelo Studio…"
 Write-Host "  Web:      http://localhost:3000"
 Write-Host "  Analysis: http://localhost:8000"
 Write-Host "  Press Ctrl+C to stop both"
