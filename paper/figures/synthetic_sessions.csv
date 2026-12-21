@@ -1,0 +1,55 @@
+synthetic,memberName,email,voicePart,weekIndex,daysAgo,pitchScore,rhythmScore,patternTypes,patternDescriptions
+true,Emma C,emma@demo.local,SOPRANO,0,35,0.61,0.58,flat_ascending|early,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap. || Several notes start before the beat. Count silently before entering and feel the pulse in your body.
+true,Emma C,emma@demo.local,SOPRANO,1,28,0.66,0.63,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Emma C,emma@demo.local,SOPRANO,2,21,0.7,0.67,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Emma C,emma@demo.local,SOPRANO,3,14,0.74,0.71,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Emma C,emma@demo.local,SOPRANO,4,7,0.79,0.75,,
+true,Emma C,emma@demo.local,SOPRANO,5,0,0.83,0.8,,
+true,Sophia M,sophia@demo.local,SOPRANO,0,35,0.7,0.72,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Sophia M,sophia@demo.local,SOPRANO,1,28,0.73,0.74,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Sophia M,sophia@demo.local,SOPRANO,2,21,0.76,0.77,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Sophia M,sophia@demo.local,SOPRANO,3,14,0.8,0.8,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Sophia M,sophia@demo.local,SOPRANO,4,7,0.84,0.83,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Sophia M,sophia@demo.local,SOPRANO,5,0,0.88,0.86,,
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,0,35,0.64,0.6,flat_ascending|general_flat,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap. || Overall intonation runs slightly flat. Check your posture and ensure adequate breath support.
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,1,28,0.68,0.64,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,2,21,0.7,0.66,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,3,14,0.72,0.68,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,4,7,0.78,0.74,,
+true,Demo Hamelo Studio,demo@hamelostudio.local,SOPRANO,5,0,0.85,0.82,,
+true,Olivia P,olivia@demo.local,ALTO,0,35,0.65,0.55,early|late,Several notes start before the beat. Count silently before entering and feel the pulse in your body. || Delayed attacks detected. Anticipate the beat slightly and breathe earlier before phrase beginnings.
+true,Olivia P,olivia@demo.local,ALTO,1,28,0.68,0.6,early,Several notes start before the beat. Count silently before entering and feel the pulse in your body.
+true,Olivia P,olivia@demo.local,ALTO,2,21,0.72,0.64,early,Several notes start before the beat. Count silently before entering and feel the pulse in your body.
+true,Olivia P,olivia@demo.local,ALTO,3,14,0.75,0.69,late,Delayed attacks detected. Anticipate the beat slightly and breathe earlier before phrase beginnings.
+true,Olivia P,olivia@demo.local,ALTO,4,7,0.78,0.73,,
+true,Olivia P,olivia@demo.local,ALTO,5,0,0.81,0.78,,
+true,Maya R,maya@demo.local,ALTO,0,35,0.67,0.66,general_sharp,Overall intonation runs slightly sharp. Relax your jaw and avoid pushing the sound.
+true,Maya R,maya@demo.local,ALTO,1,28,0.7,0.69,general_sharp,Overall intonation runs slightly sharp. Relax your jaw and avoid pushing the sound.
+true,Maya R,maya@demo.local,ALTO,2,21,0.73,0.72,general_sharp,Overall intonation runs slightly sharp. Relax your jaw and avoid pushing the sound.
+true,Maya R,maya@demo.local,ALTO,3,14,0.77,0.76,,
+true,Maya R,maya@demo.local,ALTO,4,7,0.8,0.79,,
+true,Maya R,maya@demo.local,ALTO,5,0,0.84,0.83,,
+true,James B,james@demo.local,TENOR,0,35,0.58,0.62,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,James B,james@demo.local,TENOR,1,28,0.63,0.66,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,James B,james@demo.local,TENOR,2,21,0.67,0.7,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,James B,james@demo.local,TENOR,3,14,0.71,0.73,flat_ascending,You tend to sing flat during ascending intervals. Try hearing the destination note before singing the leap.
+true,James B,james@demo.local,TENOR,4,7,0.76,0.77,,
+true,James B,james@demo.local,TENOR,5,0,0.8,0.81,,
+true,Aiden K,aiden@demo.local,TENOR,0,35,0.63,0.59,late|tempo_drift,Delayed attacks detected. Anticipate the beat slightly and breathe earlier before phrase beginnings. || Tempo fluctuates during longer phrases. Practice with a metronome at a slower tempo first.
+true,Aiden K,aiden@demo.local,TENOR,1,28,0.66,0.63,late,Delayed attacks detected. Anticipate the beat slightly and breathe earlier before phrase beginnings.
+true,Aiden K,aiden@demo.local,TENOR,2,21,0.7,0.68,late,Delayed attacks detected. Anticipate the beat slightly and breathe earlier before phrase beginnings.
+true,Aiden K,aiden@demo.local,TENOR,3,14,0.74,0.72,tempo_drift,Tempo fluctuates during longer phrases. Practice with a metronome at a slower tempo first.
+true,Aiden K,aiden@demo.local,TENOR,4,7,0.77,0.76,,
+true,Aiden K,aiden@demo.local,TENOR,5,0,0.81,0.8,,
+true,Marcus D,marcus@demo.local,BASS,0,35,0.6,0.64,general_flat,Overall intonation runs slightly flat. Check your posture and ensure adequate breath support.
+true,Marcus D,marcus@demo.local,BASS,1,28,0.64,0.67,general_flat,Overall intonation runs slightly flat. Check your posture and ensure adequate breath support.
+true,Marcus D,marcus@demo.local,BASS,2,21,0.68,0.71,general_flat,Overall intonation runs slightly flat. Check your posture and ensure adequate breath support.
+true,Marcus D,marcus@demo.local,BASS,3,14,0.72,0.74,general_flat,Overall intonation runs slightly flat. Check your posture and ensure adequate breath support.
+true,Marcus D,marcus@demo.local,BASS,4,7,0.75,0.78,,
+true,Marcus D,marcus@demo.local,BASS,5,0,0.79,0.82,,
+true,Luis F,luis@demo.local,BASS,0,35,0.69,0.7,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Luis F,luis@demo.local,BASS,1,28,0.72,0.73,sharp_sustained,Pitch drifts sharp during sustained phrases. Focus on steady breath support throughout longer notes.
+true,Luis F,luis@demo.local,BASS,2,21,0.75,0.76,,
+true,Luis F,luis@demo.local,BASS,3,14,0.78,0.79,,
+true,Luis F,luis@demo.local,BASS,4,7,0.81,0.82,,
+true,Luis F,luis@demo.local,BASS,5,0,0.84,0.85,,

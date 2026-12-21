@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen, TrendingUp, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui";
-import { formatPercent } from "@/lib/utils";
+import { formatPercent, formatRelativePercent } from "@/lib/utils";
 
 interface JournalEntry {
   id: string;
@@ -124,7 +124,7 @@ export default function JournalPage() {
                           }
                         >
                           {entry.pitchDelta >= 0 ? "+" : ""}
-                          {Math.round(entry.pitchDelta * 100)}%
+                          {formatRelativePercent(entry.pitchDelta)}
                         </span>
                       </div>
                     )}

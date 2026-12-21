@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Mic, Square, Users, Download, Play } from "lucide-react";
+import { Mic, Square, Users, Download, Play, Waves, AudioLines } from "lucide-react";
 import { Card, Button } from "@/components/ui";
+import { ChoirAcousticsLab } from "@/components/choir-acoustics-lab";
+import { AcousticVisualizer } from "@/components/acoustic-visualizer";
 import {
   AudioRecorder,
   mixRecordings,
@@ -26,6 +28,7 @@ export default function VirtualChoirPage() {
   const [recordingMember, setRecordingMember] = useState<string | null>(null);
   const [mixedUrl, setMixedUrl] = useState<string | null>(null);
   const [isMixing, setIsMixing] = useState(false);
+  const [tab, setTab] = useState<"mix" | "acoustics" | "visualizer">("acoustics");
 
   const recorderRef = useRef(new AudioRecorder());
 
@@ -89,10 +92,49 @@ export default function VirtualChoirPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">Virtual Choir</h1>
         <p className="mt-2 text-gray-400">
-          Record individual parts and synchronize into an ensemble performance
+          Mix recorded parts, synthesize a SATB chord, or inspect the Banner excerpt as pYIN, spectrogram, and envelope.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setTab("acoustics")}
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+              tab === "acoustics"
+                ? "bg-choir-600/30 text-choir-200"
+                : "text-gray-400 hover:bg-stage-card hover:text-white"
+            }`}
+          >
+            <Waves className="h-4 w-4" /> Acoustics lab
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("visualizer")}
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+              tab === "visualizer"
+                ? "bg-choir-600/30 text-choir-200"
+                : "text-gray-400 hover:bg-stage-card hover:text-white"
+            }`}
+          >
+            <AudioLines className="h-4 w-4" /> Acoustic Visualizer
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("mix")}
+            className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+              tab === "mix"
+                ? "bg-choir-600/30 text-choir-200"
+                : "text-gray-400 hover:bg-stage-card hover:text-white"
+            }`}
+          >
+            <Users className="h-4 w-4" /> Record &amp; mix
+          </button>
+        </div>
       </div>
 
+      {tab === "acoustics" ? <ChoirAcousticsLab /> : null}
+      {tab === "visualizer" ? <AcousticVisualizer /> : null}
+      {tab === "mix" ? (
+        <>
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Ensemble Members">
           <div className="space-y-3">
@@ -204,6 +246,8 @@ export default function VirtualChoirPage() {
           ))}
         </div>
       </Card>
+        </>
+      ) : null}
     </div>
   );
 }

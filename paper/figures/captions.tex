@@ -1,0 +1,96 @@
+% SYNTHETIC seed data — not a user study.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_progress.pdf}
+\caption{Synthetic pitch and rhythm scores for the demonstration singer over six authored weekly sessions of \emph{The Star-Spangled Banner} (mm.~1--2). Not recorded audio. Relative pitch change from week~4 (0.72) to week~6 (0.85) is $(0.85-0.72)/0.72=18.1\%$.}
+\label{fig:progress}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_deltas.pdf}
+\caption{Session-to-session change (percentage points) for the demonstration singer over the last three synthetic weeks (0.72, 0.78, 0.85).}
+\label{fig:deltas}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_combined.pdf}
+\caption{(a)~Synthetic demo-singer scores over six weeks. (b)~Deltas for the last three weeks.}
+\label{fig:combined}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_inventory.pdf}
+\caption{Note counts per SATB part in the implemented demonstration score ($n=24$ notes; tempo $=100$~BPM).}
+\label{fig:inventory}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Demonstration score for \emph{The Star-Spangled Banner} (mm.~1--2), as implemented in the practice module ($n=24$ notes; tempo $=100$~BPM). Equal-temperament frequencies with $A_4=440$~Hz, rounded to the nearest hertz. Columns are successive notes; the last row is duration in beats.}
+\label{tab:demo-score}
+\begin{tabular}{lcccccc}
+\hline
+ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+Soprano & G4 392Hz & E4 330Hz & C4 262Hz & E4 330Hz & G4 392Hz & C5 523Hz \\
+Alto & G4 392Hz & E4 330Hz & C4 262Hz & E4 330Hz & E4 330Hz & E4 330Hz \\
+Tenor & G3 196Hz & E3 165Hz & C3 131Hz & C4 262Hz & D4 294Hz & C4 262Hz \\
+Bass & G3 196Hz & E3 165Hz & C3 131Hz & C4 262Hz & B3 247Hz & A3 220Hz \\
+\hline
+Duration (beats) & 0.5 & 0.5 & 1 & 1 & 1 & 2 \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_intonation_window.pdf}
+\caption{Intonation decision window used by the pitch module. A frame is counted correct if it lies within $\pm 30$~cents of the aligned target.}
+\label{fig:intonation}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_evaluation_scope.pdf}
+\caption{Scope of reported metrics. MIR quantities are computed; LLM coaching is not scored.}
+\label{fig:scope}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_section_means.pdf}
+\caption{Mean synthetic pitch and rhythm scores by SATB section ($n=9$ members, $54$ sessions). Authored seed data, not a choir trial.}
+\label{fig:sections}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_pattern_counts.pdf}
+\caption{Frequency of authored pattern flags in the synthetic seed (same description strings the dashboard aggregates as ``common errors'').}
+\label{fig:patterns}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7_ensemble_weekly.pdf}
+\caption{Choir-mean synthetic pitch and rhythm by week, averaging all members at each rehearsal.}
+\label{fig:ensemble}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig8_llm_pipeline.pdf}
+\caption{Coaching pipeline. Feature JSON, gold examples, retrieved notes, and recent sessions are assembled in code. \texttt{gpt-4o-mini} writes a JSON plan (temperature $0.3$) and then a prose rewrite (temperature $0.2$). A grounding pass re-inserts cents, percentages, and counts if the rewrite dropped them. Audio is not sent to the model. This figure describes architecture, not coach quality.}
+\label{fig:llm-pipeline}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig9_gold_rag_coverage.pdf}
+\caption{Coverage of authored few-shots ($n=8$ stand-in gold examples) versus rehearsal-tip documents tagged in the knowledge base ($n=8$ tips). Five additional score excerpts (lyrics and SATB intervals) are retrieved by piece title and voice part and are not shown. Zeros mark gaps in the prompt, not retrieval or generation accuracy.}
+\label{fig:gold-rag}
+\end{figure}

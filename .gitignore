@@ -30,3 +30,7 @@ Thumbs.db
 # Build
 dist/
 build/
+*.tsbuildinfo
+
+# Matplotlib cache from paper figure generation
+paper/.matplotlib-cache/

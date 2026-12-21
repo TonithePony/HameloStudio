@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { generateJournalSummary } from "@/lib/ai-coach";
+import { relativeScoreDelta } from "@/lib/utils";
 
 export async function GET(request: NextRequest) {
   const memberId = request.nextUrl.searchParams.get("memberId");
@@ -22,16 +23,27 @@ export async function POST(request: NextRequest) {
   try {
     const { memberId, sessionId, pitchScore, rhythmScore } = await request.json();
 
-    const previous = await prisma.journalEntry.findFirst({
-      where: { memberId },
-      orderBy: { createdAt: "desc" },
-      include: { session: true },
+    const currentSession = sessionId
+      ? await prisma.rehearsalSession.findUnique({ where: { id: sessionId } })
+      : null;
+
+    const baseline = await prisma.rehearsalSession.findFirst({
+      where: {
+        memberId,
+        pitchScore: { not: null },
+        ...(currentSession
+          ? { createdAt: { lt: currentSession.createdAt } }
+          : sessionId
+            ? { id: { not: sessionId } }
+            : {}),
+      },
+      orderBy: { createdAt: "asc" },
     });
 
-    const prevScores = previous?.session
+    const prevScores = baseline
       ? {
-          pitch: previous.session.pitchScore ?? 0,
-          rhythm: previous.session.rhythmScore ?? 0,
+          pitch: baseline.pitchScore ?? 0,
+          rhythm: baseline.rhythmScore ?? 0,
         }
       : undefined;
 
@@ -40,7 +52,9 @@ export async function POST(request: NextRequest) {
       prevScores
     );
 
-    const pitchDelta = prevScores ? (pitchScore ?? 0) - prevScores.pitch : null;
+    const pitchDelta = prevScores
+      ? relativeScoreDelta(pitchScore ?? 0, prevScores.pitch)
+      : null;
     const rhythmDelta = prevScores ? (rhythmScore ?? 0) - prevScores.rhythm : null;
 
     const entry = await prisma.journalEntry.create({

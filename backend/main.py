@@ -1,4 +1,4 @@
-"""Hamelo Studio audio analysis service — pitch and rhythm analysis."""
+"""Hamelo Studio audio analysis service — pitch, rhythm, and dynamics analysis."""
 
 import io
 import tempfile
@@ -9,12 +9,13 @@ import numpy as np
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from analysis.dynamics import analyze_dynamics
 from analysis.pitch import analyze_pitch
 from analysis.rhythm import analyze_rhythm
 
 app = FastAPI(
     title="Hamelo Studio Analysis API",
-    description="Deep-learning-ready pitch and rhythm analysis for choir rehearsal",
+    description="Pitch, rhythm, and dynamics analysis for choir rehearsal",
     version="0.1.0",
 )
 
@@ -59,10 +60,12 @@ async def analyze(
 
     pitch_result = analyze_pitch(y, sr)
     rhythm_result = analyze_rhythm(y, sr, tempo=tempo, time_signature=time_signature)
+    dynamics_result = analyze_dynamics(y, sr, tempo=tempo)
 
     return {
         "pitch": pitch_result,
         "rhythm": rhythm_result,
+        "dynamics": dynamics_result,
         "duration_seconds": float(len(y) / sr),
     }
 

@@ -1,0 +1,194 @@
+[
+  {
+    "stem": "fig01_system",
+    "title": "System architecture of the two tabs",
+    "caption": "Both tabs consume the same singer state and tuning map. The Acoustics Lab renders a stationary SATB chord through live Web Audio oscillators and reports beating and interval width. The Acoustic Visualizer renders a time-varying score excerpt (or an uploaded take), then runs pYIN, a log-frequency STFT, and an LPC vocal-resonance analyzer on a scrolling 2.2 s window. Nothing in either path is a trained network.",
+    "panel": "architecture"
+  },
+  {
+    "stem": "fig02_lab_audio_graph",
+    "title": "Web Audio graph for the Acoustics Lab drone",
+    "caption": "Each SATB part is eight simultaneous sine oscillators whose frequencies are exact integer harmonics of the sounding f\u2080. Per-harmonic gains encode the 1/k spectral tilt plus a log-Gaussian bump at 2.8 kHz. A DelayNode implements entrance asynchrony; parameter changes are smoothed so the drone can be retuned live.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig03_visualizer_pipeline",
+    "title": "Acoustic Visualizer analysis pipeline",
+    "caption": "A mix is either synthesized from the demo score under the current sliders or decoded from a user file. Offline, the take is converted to a high-overlap STFT and a pYIN-style F0 track. Online, a 100 ms frame at the playhead is LPC-analyzed. The UI never recomputes the STFT on every animation frame; it pans a pre-rasterized strip.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig04_ml_reading",
+    "title": "Machine-learning reading of a non-learned system",
+    "caption": "The implementation is a generative process plus classical estimators. It can supply labeled synthetic mixtures and a feature front-end, but it does not estimate a posterior over singers, and it is not a substitute for a perceptual or corpus evaluation.",
+    "panel": "architecture"
+  },
+  {
+    "stem": "fig05_source_filter",
+    "title": "Additive source with a singer\u2019s-formant bump",
+    "caption": "Each singer is a harmonic series truncated at K=8. Amplitude combines a 1/k glottal-like tilt with a log-Gaussian resonance centered at 2.8 kHz (Sundberg\u2019s singer\u2019s formant region). This is a proxy, not an LPC-fitted vowel. The lab and the demo mix share this envelope.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig06_partial_lattice",
+    "title": "Partial lattice of the default C major chord",
+    "caption": "Horizontal position is the frequency of each of the eight partials. Near-vertical alignments are candidate beating pairs: whenever |k f_i \u2212 m f_j| is a few hertz, the mix amplitude modulates at that difference frequency. In 12-TET the fifth partial of C3 and the second partial of E4 miss by about 5 Hz; in 5-limit just they coincide.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig07_tuning_cents",
+    "title": "12-TET, 5-limit just, and Pythagorean intervals from C",
+    "caption": "Equal temperament is the homomorphism n \u21a6 2^{n/12}. Five-limit just places each pitch class at a small-integer ratio to the tonic, whose 12-TET frequency is held fixed. Pythagorean tuning uses stacked 3/2 fifths. The lab keeps the bass note as 1/1. Slider cents then multiply by 2^{c/1200}.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig08_beating_ce",
+    "title": "Beating of 5\u00b7C3 against 2\u00b7E4 in 12-TET versus just intonation",
+    "caption": "Two unit-amplitude sines at nearby frequencies produce a cosine envelope at |f_a \u2212 f_b|. In 12-TET a major third is 400 \u00a2 rather than 386.3 \u00a2, so the fifth harmonic of C and the second harmonic of E differ by about 5.2 Hz at this voicing. Switching the lab to 5-limit just sets the tenor to (5/4)\u00b7f_C and the beat vanishes. This is the pedagogical point of the Beating panel.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig09_beat_vs_cents",
+    "title": "Slowest soprano-involved beat versus soprano cents",
+    "caption": "The lab enumerates |k f_i \u2212 m f_j| over k,m \u2264 8 and keeps pairs below 18 Hz. Detuning one singer moves a family of those differences. The curve is piecewise because the identity of the slowest pair changes. This is a roughness proxy, not a psychoacoustic model (no Plomp\u2013Levelt curves are fitted).",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig10_waveform_interference",
+    "title": "Time-domain superposition in the Acoustics Lab",
+    "caption": "The white mix trace is the sum of the SATB additive sources. Colored overlays are individual parts. A late entrance (delay slider) is a time shift \u03c4_i and therefore a phase e^{\u2212j 2\u03c0 k f_i \u03c4_i} on every partial; frequencies can match while the interference pattern still changes.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig11_chord_spectrum",
+    "title": "Chord magnitude spectrum under three tunings",
+    "caption": "The lab plots |FFT| of a 180 ms Hanning-windowed mix. Peaks sit on the partial lattice. Just intonation stacks some partials (notably the major-third coincidence), so those bins are taller and beating sidebands disappear. Pythagorean thirds are wide, which splits the same region.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig12_delay_phase",
+    "title": "Asynchronous entrance at matched frequencies",
+    "caption": "The late-tenor preset does not detune anyone. It delays one summand. In the spectrogram of a drone this is almost invisible; in the waveform panel it is obvious. Choir blend is therefore not only an F0 problem.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig13_intervals",
+    "title": "Sounding interval table for the default C major voicing",
+    "caption": "Cents are 1200 log2(f_hi/f_lo) on sounding fundamentals, after the tuning map. The UI lists every pair. A 12 \u00a2 soprano slider would shift every pair that includes soprano by 12 \u00a2 without changing the others.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig14_pianoroll",
+    "title": "Piano-roll of the synthesized Banner excerpt",
+    "caption": "The visualizer\u2019s demo mix is not a recording. It is this SATB score, beats 3\u20139, rendered with the same additive singer model as the lab. Slider cents, delay, and mute rebuild the PCM and re-run analysis. Ground-truth F0 traces in the pYIN panel come from this score, not from the estimator.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig15_banner_waveform",
+    "title": "Time-domain Banner mix at default sliders",
+    "caption": "Note envelopes are 12 ms attack and a short release. Parts have fixed phase offsets so the mix is not an accidental all-in-phase pulse. Peak normalization is 0.92. This waveform is what the visualizer plays and what pYIN/STFT/LPC see in demo mode.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig16_spectrogram",
+    "title": "Source spectrogram of the synthesized excerpt",
+    "caption": "FFT size 2048 at 22.05 kHz gives 10.8 Hz bins. Hop scales as max(64, n/1800) so a long upload stays near 1800 frames. Frequency is log-mapped 80 Hz\u20133.5 kHz. Magnitude is converted to dB, floored at \u221264 dB, gamma-compressed (\u03b3=1.7), and colored with a turbo-like map whose zero is near black \u2014 matching the UI.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig17_display_window",
+    "title": "Tape-window geometry used by the three scrolling plots",
+    "caption": "All visualizer plots share a 2.2 s view. The playhead is pinned near the right edge (fraction 0.86) so new time enters from the right and the image translates left, the cinematic convention for a spectrogram that is \u2018live\u2019. Near t=0 and t=T the window clamps so it never shows empty time.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig18_yin_cmnd",
+    "title": "YIN difference function and CMND on a mix frame",
+    "caption": "d(\u03c4)=\u03a3_j (x_j \u2212 x_{j+\u03c4})\u00b2, then CMND(\u03c4)=\u03c4 d(\u03c4) / \u03a3_{k=1}^\u03c4 d(k). pYIN-style voting (Mauch & Dixon, without their HMM) takes the first dip below each of 20 thresholds, parabolic-interpolates the lag, and histogram-votes. Voicing is 1\u2212CMND(\u03c4*). On a SATB mix this estimates a dominant periodicity, not four F0s. The UI therefore overlays score F0 traces in demo mode.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig19_pyin_vs_model",
+    "title": "Single-F0 estimator versus known SATB trajectories",
+    "caption": "pYIN sees a polyphonic mixture and returns one lag. It often locks to the strongest or most periodic partial family (frequently alto/tenor in this voicing) and jumps at note changes. Colored lines are not estimates: they are soundingFrequency(score note, tuning, cents). On an upload those lines are omitted because there is no score.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig20_voicing",
+    "title": "Voicing track used to gate F0, harmonics, and note labels",
+    "caption": "Voicing is 1\u2212CMND at the voted lag, clipped to [0,1]. The UI treats voicing \u2264 0.12 as unpitched: F0 chips show an em dash and harmonic rulers are suppressed. This is a periodicity score, not a probabilistic speech VAD.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig21_lpc_pipeline",
+    "title": "Linear predictive coding pipeline in the visualizer",
+    "caption": "A 100 ms frame is Hamming-windowed and pre-emphasized (\u03b1=0.97) to flatten the glottal tilt. Autocorrelation lags 0\u202624 feed Levinson\u2013Durbin, yielding an all-pole polynomial A(z)=1+\u03a3 a_k z^{\u2212k}. The spectral envelope is |1/A(e^{j\u03c9})|, matching scipy.signal.freqz([1], a). Formants are local maxima assigned to F1\u2208[200,1200], F2\u2208[600,2800], F3\u2208[1400,3800] Hz with 180 Hz separation.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig22_fft_lpc",
+    "title": "FFT spectrum and LPC envelope at one playhead",
+    "caption": "Violet: periodogram of the Hamming frame. Black: all-pole envelope. Dashed verticals: k\u00b7F0. Colored lines: assigned F1\u2013F3. Gold band: singer\u2019s-formant analysis region. On a four-voice mix these \u2018formants\u2019 are resonances of the mixture envelope, not a single vocal tract. The UI states that caveat; a sustained-vowel upload is the intended input for F1\u2013F3.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig23_singer_formant",
+    "title": "Singer\u2019s-formant band statistics over the excerpt",
+    "caption": "Ratio is \u03a3 |E(f)|\u00b2 on 2.5\u20133.5 kHz divided by \u03a3 |E(f)|\u00b2 on 80\u20134000 Hz, using the LPC envelope E. The peak is the tallest LPC local maximum inside the band. Because the additive model plants a bump at 2.8 kHz, the demo mix shows energy here by construction. On a real upload the same statistic is an estimate of clustered F3\u2013F5 energy (Sundberg), not proof of \u2018ring\u2019.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig24_lpc_order",
+    "title": "Effect of LPC order on the same 100 ms frame",
+    "caption": "Rule of thumb in speech: p \u2248 fs/1000 + 2 to +4, so p=24 at 22.05 kHz is the product default (and the librosa snippet\u2019s order). Low p underfits formants; high p follows harmonics and invents peaks \u2014 the high-F0 failure mode. Order is not learned; it is a hyperparameter.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig25_high_f0",
+    "title": "High-F0 identifiability problem for LPC formants",
+    "caption": "An all-pole envelope is identified from samples of a harmonic line spectrum. When F0 is large, few partials fall in the formant region and Levinson\u2013Durbin fits the teeth of the comb. The visualizer therefore refuses to treat every LPC peak as a vocal-tract resonance and asks for a stable vowel. This is a statement about information, not a bug in the Levinson recursion.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig26_lpc_poles",
+    "title": "Pole plot of the order-24 predictor",
+    "caption": "A stable all-pole filter has poles inside the unit circle. Angle arg(p) maps to frequency (fs/2\u03c0) arg(p); radius is bandwidth. The visualizer does not currently display this plot \u2014 it peak-picks |1/A|. The figure is the linear-algebra view of the same object.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig27_preemphasis",
+    "title": "Pre-emphasis on the analysis frame",
+    "caption": "The first-difference filter 1\u22120.97 z^{\u22121} is a standard speech front-end step. It reduces the dynamic range LPC must spend on the glottal \u22126 dB/oct tilt so poles can model the tract. The product applies it only to the LPC path, not to the spectrogram display.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig28_upload_vs_demo",
+    "title": "Identified versus unidentified sources",
+    "caption": "The visualizer is honest about supervision. Score overlays exist only when the PCM was generated from that score. An uploaded WAV/MP3/video is treated as an unidentified mixture: the same estimators run, but no SATB ground truth is drawn, and singer sliders are disabled.",
+    "panel": "visualizer"
+  },
+  {
+    "stem": "fig29_complexity",
+    "title": "Computational schedule of the visualizer",
+    "caption": "The STFT and pYIN tracks are not recomputed on every frame. They run once after the mix identity changes, deferred 20 ms so decode can yield the UI thread. LPC is cheap enough to run at the playhead inside requestAnimationFrame. Hop sizes grow with duration so a long upload cannot allocate an unbounded spectrogram. Synthesis uses a sine LUT and note-wise loops rather than a naive per-sample sin() over SATB\u00d7K.",
+    "panel": "architecture"
+  },
+  {
+    "stem": "fig30_features",
+    "title": "Unsupervised features already sitting in the UI",
+    "caption": "If Hamelo later trains anything, these are the obvious inputs: periodicity, 12-TET residual, three formant frequencies, singer\u2019s-formant energy, the slow-beat list, and SATB interval cents. They are computed now for display. No weights are fit.",
+    "panel": "architecture"
+  },
+  {
+    "stem": "fig31_eq_additive",
+    "title": "Additive SATB mixture",
+    "caption": "The only source of sound in both tabs\u2019 demo path. A_ik is the singer\u2019s-formant proxy; f_i comes from the tuning map times 2^{cents/1200}; \u03c4_i is the delay slider.",
+    "panel": "lab"
+  },
+  {
+    "stem": "fig32_eq_lpc",
+    "title": "All-pole LPC envelope",
+    "caption": "Linear prediction is the unique minimum-MSE autoregressive fit of order p. It is not a neural envelope decoder. Peaks of E(\u03c9) are candidate formants.",
+    "panel": "visualizer"
+  }
+]

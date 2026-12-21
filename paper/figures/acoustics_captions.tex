@@ -1,0 +1,59 @@
+% Paper-ready captions for the Acoustics Lab / Acoustic Visualizer figure set.
+% All plots are from the synthetic SATB additive model (or estimators on its PCM).
+% Stems live in figures/acoustics/. Numbering here follows generate_acoustics_figures.py.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/acoustics/fig01_system.pdf}
+\caption{Both Virtual Choir tabs consume the same singer state and tuning map. The Acoustics Lab renders a stationary SATB chord through live Web Audio oscillators and reports beating and interval width. The Acoustic Visualizer renders a time-varying score excerpt (or an uploaded take), then runs pYIN, a log-frequency STFT, and an LPC vocal-resonance analyzer on a scrolling 2.2\,s window. Nothing in either path is a trained network.}
+\label{fig:ac-system}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/acoustics/fig08_beating_ce.pdf}
+\caption{Two unit-amplitude sines at nearby frequencies produce a cosine envelope at $|f_a-f_b|$. In 12-TET a major third is 400\,¢ rather than 386.3\,¢, so the fifth harmonic of C3 and the second harmonic of E4 differ by about 5.2\,Hz at this voicing. Switching the lab to 5-limit just sets the tenor to $(5/4)\cdot f_C$ and the beat vanishes. Synthetic additive sources, not a recording.}
+\label{fig:ac-beating}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/acoustics/fig07_tuning_cents.pdf}
+\caption{Equal temperament is the homomorphism $n\mapsto 2^{n/12}$. Five-limit just places each pitch class at a small-integer ratio to the tonic, whose 12-TET frequency is held fixed. Pythagorean tuning uses stacked $3/2$ fifths. The lab keeps the bass note as $1/1$. Slider cents then multiply by $2^{c/1200}$.}
+\label{fig:ac-tuning}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/acoustics/fig16_spectrogram.pdf}
+\caption{STFT spectrogram of the synthesized Banner mix ($N{=}2048$ at 22.05\,kHz, hop $\max(64,n/1800)$, log-frequency 80\,Hz--3.5\,kHz, $-64$\,dB floor, $\gamma{=}1.7$). This is the same PCM the Acoustic Visualizer plays in demo mode. Not a human recording.}
+\label{fig:ac-spectrogram}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/acoustics/fig19_pyin_vs_model.pdf}
+\caption{pYIN-style YIN voting on the SATB mix returns one lag (dots). Colored lines are sounding score frequencies, not estimates. The estimator is monophonic: it often locks to an inner voice and can octave-error. On an upload the score overlay is omitted because there is no score. No HMM is used.}
+\label{fig:ac-pyin}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/acoustics/fig22_fft_lpc.pdf}
+\caption{Periodogram (violet) and order-24 LPC envelope (black) of a 100\,ms Hamming frame at $t{=}0.45$\,s of the synthetic mix, with $k\cdot F_0$ rulers, assigned F1--F3, and the 2.5--3.5\,kHz singer's-formant band. On a four-voice mix these peaks are mixture-envelope resonances, not a single vocal tract. High-$F_0$ singing can create spurious LPC peaks.}
+\label{fig:ac-lpc}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/acoustics/fig25_high_f0.pdf}
+\caption{Identifiability of an all-pole envelope from a harmonic line spectrum. At high $F_0$ few partials sample the formant region and Levinson--Durbin fits the comb. The visualizer therefore treats F1--F3 as estimates and asks for a stable vowel upload.}
+\label{fig:ac-highf0}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/acoustics/fig03_visualizer_pipeline.pdf}
+\caption{Acoustic Visualizer pipeline: synthesize or decode a mix; compute STFT and pYIN once per take; LPC a 100\,ms frame at the playhead; blit a pre-rasterized spectrogram strip inside a 2.2\,s window with the playhead at 86\% from the left.}
+\label{fig:ac-pipeline}
+\end{figure}

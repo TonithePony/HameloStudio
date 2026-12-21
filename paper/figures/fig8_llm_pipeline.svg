@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="405.288pt" height="141.588pt" viewBox="0 0 405.288 141.588" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-28T19:44:01.753916</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 141.588 
+L 405.288 141.588 
+L 405.288 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.073864 116.779142 
+L 99.166248 116.779142 
+Q 101.563416 116.779142 101.563416 114.815364 
+L 101.563416 18.917523 
+Q 101.563416 16.953745 99.166248 16.953745 
+L 8.073864 16.953745 
+Q 5.676696 16.953745 5.676696 18.917523 
+L 5.676696 114.815364 
+Q 5.676696 116.779142 8.073864 116.779142 
+z
+" clip-path="url(#pbc844c6eb7)" style="fill: #f4f7fb; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 106.357752 116.779142 
+L 197.450136 116.779142 
+Q 199.847304 116.779142 199.847304 114.815364 
+L 199.847304 18.917523 
+Q 199.847304 16.953745 197.450136 16.953745 
+L 106.357752 16.953745 
+Q 103.960584 16.953745 103.960584 18.917523 
+L 103.960584 114.815364 
+Q 103.960584 116.779142 106.357752 116.779142 
+z
+" clip-path="url(#pbc844c6eb7)" style="fill: #fbf6f3; stroke: #b85c38; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 204.64164 116.779142 
+L 295.734024 116.779142 
+Q 298.131192 116.779142 298.131192 114.815364 
+L 298.131192 18.917523 
+Q 298.131192 16.953745 295.734024 16.953745 
+L 204.64164 16.953745 
+Q 202.244472 16.953745 202.244472 18.917523 
+L 202.244472 114.815364 
+Q 202.244472 116.779142 204.64164 116.779142 
+z
+" clip-path="url(#pbc844c6eb7)" style="fill: #fbf6f3; stroke: #b85c38; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 302.925528 116.779142 
+L 394.017912 116.779142 
+Q 396.41508 116.779142 396.41508 114.815364 
+L 396.41508 18.917523 
+Q 396.41508 16.953745 394.017912 16.953745 
+L 302.925528 16.953745 
+Q 300.52836 16.953745 300.52836 18.917523 
+L 300.52836 114.815364 
+Q 300.52836 116.779142 302.925528 116.779142 
+z
+" clip-path="url(#pbc844c6eb7)" style="fill: #f4f7fb; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 100.364832 66.866443 
+Q 102.762 66.866443 104.152937 66.866443 
+" clip-path="url(#pbc844c6eb7)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 100.552937 65.066443 
+L 104.152937 66.866443 
+L 100.552937 68.666443 
+z
+" clip-path="url(#pbc844c6eb7)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 198.64872 66.866443 
+Q 201.045888 66.866443 202.436825 66.866443 
+" clip-path="url(#pbc844c6eb7)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 198.836825 65.066443 
+L 202.436825 66.866443 
+L 198.836825 68.666443 
+z
+" clip-path="url(#pbc844c6eb7)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 296.932608 66.866443 
+Q 299.329776 66.866443 300.720713 66.866443 
+" clip-path="url(#pbc844c6eb7)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 297.120713 65.066443 
+L 300.720713 66.866443 
+L 297.120713 68.666443 
+z
+" clip-path="url(#pbc844c6eb7)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="m821e7a906d" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #1f4e79; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pbc844c6eb7)">
+     <use xlink:href="#m821e7a906d" x="14.066784" y="128.234516" style="fill: #f4f7fb; stroke: #1f4e79; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <defs>
+     <path id="m6a694ed5d4" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #b85c38; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pbc844c6eb7)">
+     <use xlink:href="#m6a694ed5d4" x="64.80684" y="128.234516" style="fill: #fbf6f3; stroke: #b85c38; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="fill: #1f4e79; font: 700 9px 'Times New Roman'; text-anchor: middle" x="53.620056" y="31.885434" transform="rotate(-0 53.620056 31.885434)">Input (code)</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(10.701892 42.781229)">Compact FEATURES JSON</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(18.523572 51.416073)">8 gold examples (style)</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(27.612634 60.064979)">≤5 retrieved docs</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(31.118884 68.699823)">Last 3 sessions</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #b85c38; font: 700 9px 'Times New Roman'; text-anchor: middle" x="151.903944" y="31.885434" transform="rotate(-0 151.903944 31.885434)">JSON plan (LLM)</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(118.15453 42.781229)">gpt-4o-mini  ·  T = 0.3</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(119.205702 51.430136)">focus / why / exercise</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(124.300428 60.079042)">Copy ¢, %, counts</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(125.134803 68.727948)">from FEATURES</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #b85c38; font: 700 9px 'Times New Roman'; text-anchor: middle" x="250.187832" y="31.767309" transform="rotate(-0 250.187832 31.767309)">Prose rewrite (LLM)</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(216.438418 42.781229)">gpt-4o-mini  ·  T = 0.2</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(220.258145 51.430136)">Keep Focus / Why /</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(223.22123 60.079042)">Exercise structure</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(220.617324 68.713886)">Keep every number</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #1f4e79; font: 700 9px 'Times New Roman'; text-anchor: middle" x="348.47172" y="31.891059" transform="rotate(-0 348.47172 31.891059)">Grounding (code)</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(325.873283 42.781229)">If ¢ / % / count</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(318.577775 51.416073)">missing from prose,</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(314.521329 60.064979)">append numbers block</text>
+    <text style="font: 7.5px 'Times New Roman'" transform="translate(319.413908 68.699823)">Audio is never sent</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #1f4e79; font: 8px 'Times New Roman'; text-anchor: start" x="22.057344" y="130.156391" transform="rotate(-0 22.057344 130.156391)">Code</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #b85c38; font: 8px 'Times New Roman'; text-anchor: start" x="72.7974" y="130.156391" transform="rotate(-0 72.7974 130.156391)">LLM call</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbc844c6eb7">
+   <rect x="2.88" y="2.88" width="399.528" height="135.828"/>
+  </clipPath>
+ </defs>
+</svg>

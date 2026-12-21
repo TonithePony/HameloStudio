@@ -26,7 +26,7 @@ export interface PitchAnalysisResult {
 }
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const PITCH_CORRECT_CENTS = 30;
+export const PITCH_CORRECT_CENTS = 30;
 
 function freqToNote(freq: number): { note: string; cents: number } {
   if (freq <= 0) return { note: "—", cents: 0 };

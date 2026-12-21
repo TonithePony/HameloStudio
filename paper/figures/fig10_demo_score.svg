@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="472.749pt" height="111.096pt" viewBox="0 0 472.749 111.096" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-28T19:44:00.657343</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 111.096 
+L 472.749 111.096 
+L 472.749 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 70.341 26.05392 
+L 136.929 26.05392 
+L 136.929 11.30688 
+L 70.341 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="20.473525" transform="rotate(-0 103.635 20.473525)">1</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 136.929 26.05392 
+L 203.517 26.05392 
+L 203.517 11.30688 
+L 136.929 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="20.473525" transform="rotate(-0 170.223 20.473525)">2</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 203.517 26.05392 
+L 270.105 26.05392 
+L 270.105 11.30688 
+L 203.517 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="20.473525" transform="rotate(-0 236.811 20.473525)">3</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 270.105 26.05392 
+L 336.693 26.05392 
+L 336.693 11.30688 
+L 270.105 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="20.473525" transform="rotate(-0 303.399 20.473525)">4</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 336.693 26.05392 
+L 403.281 26.05392 
+L 403.281 11.30688 
+L 336.693 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="20.473525" transform="rotate(-0 369.987 20.473525)">5</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 403.281 26.05392 
+L 469.869 26.05392 
+L 469.869 11.30688 
+L 403.281 11.30688 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="fill: #1f4e79; font: 700 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="20.473525" transform="rotate(-0 436.575 20.473525)">6</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 2.88 40.80096 
+L 70.341 40.80096 
+L 70.341 26.05392 
+L 2.88 26.05392 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font: 700 8px 'Times New Roman'; text-anchor: end" x="63.5949" y="35.280565" transform="rotate(-0 63.5949 35.280565)">Soprano</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 70.341 40.80096 
+L 136.929 40.80096 
+L 136.929 26.05392 
+L 70.341 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="35.349315" transform="rotate(-0 103.635 35.349315)">G4 392Hz</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 136.929 40.80096 
+L 203.517 40.80096 
+L 203.517 26.05392 
+L 136.929 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="35.349315" transform="rotate(-0 170.223 35.349315)">E4 330Hz</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 203.517 40.80096 
+L 270.105 40.80096 
+L 270.105 26.05392 
+L 203.517 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="35.349315" transform="rotate(-0 236.811 35.349315)">C4 262Hz</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 270.105 40.80096 
+L 336.693 40.80096 
+L 336.693 26.05392 
+L 270.105 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="35.349315" transform="rotate(-0 303.399 35.349315)">E4 330Hz</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 336.693 40.80096 
+L 403.281 40.80096 
+L 403.281 26.05392 
+L 336.693 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="35.349315" transform="rotate(-0 369.987 35.349315)">G4 392Hz</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 403.281 40.80096 
+L 469.869 40.80096 
+L 469.869 26.05392 
+L 403.281 26.05392 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="35.349315" transform="rotate(-0 436.575 35.349315)">C5 523Hz</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 2.88 55.548 
+L 70.341 55.548 
+L 70.341 40.80096 
+L 2.88 40.80096 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font: 700 8px 'Times New Roman'; text-anchor: end" x="63.5949" y="49.967605" transform="rotate(-0 63.5949 49.967605)">Alto</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 70.341 55.548 
+L 136.929 55.548 
+L 136.929 40.80096 
+L 70.341 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="50.096355" transform="rotate(-0 103.635 50.096355)">G4 392Hz</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 136.929 55.548 
+L 203.517 55.548 
+L 203.517 40.80096 
+L 136.929 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="50.096355" transform="rotate(-0 170.223 50.096355)">E4 330Hz</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 203.517 55.548 
+L 270.105 55.548 
+L 270.105 40.80096 
+L 203.517 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="50.096355" transform="rotate(-0 236.811 50.096355)">C4 262Hz</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 270.105 55.548 
+L 336.693 55.548 
+L 336.693 40.80096 
+L 270.105 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="50.096355" transform="rotate(-0 303.399 50.096355)">E4 330Hz</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 336.693 55.548 
+L 403.281 55.548 
+L 403.281 40.80096 
+L 336.693 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="50.096355" transform="rotate(-0 369.987 50.096355)">E4 330Hz</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 403.281 55.548 
+L 469.869 55.548 
+L 469.869 40.80096 
+L 403.281 40.80096 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="50.096355" transform="rotate(-0 436.575 50.096355)">E4 330Hz</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 2.88 70.29504 
+L 70.341 70.29504 
+L 70.341 55.548 
+L 2.88 55.548 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font: 700 8px 'Times New Roman'; text-anchor: end" x="63.5949" y="64.714645" transform="rotate(-0 63.5949 64.714645)">Tenor</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 70.341 70.29504 
+L 136.929 70.29504 
+L 136.929 55.548 
+L 70.341 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="64.843395" transform="rotate(-0 103.635 64.843395)">G3 196Hz</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 136.929 70.29504 
+L 203.517 70.29504 
+L 203.517 55.548 
+L 136.929 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="64.843395" transform="rotate(-0 170.223 64.843395)">E3 165Hz</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 203.517 70.29504 
+L 270.105 70.29504 
+L 270.105 55.548 
+L 203.517 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="64.843395" transform="rotate(-0 236.811 64.843395)">C3 131Hz</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 270.105 70.29504 
+L 336.693 70.29504 
+L 336.693 55.548 
+L 270.105 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_25">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="64.843395" transform="rotate(-0 303.399 64.843395)">C4 262Hz</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 336.693 70.29504 
+L 403.281 70.29504 
+L 403.281 55.548 
+L 336.693 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="64.843395" transform="rotate(-0 369.987 64.843395)">D4 294Hz</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 403.281 70.29504 
+L 469.869 70.29504 
+L 469.869 55.548 
+L 403.281 55.548 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="64.843395" transform="rotate(-0 436.575 64.843395)">C4 262Hz</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 2.88 85.04208 
+L 70.341 85.04208 
+L 70.341 70.29504 
+L 2.88 70.29504 
+z
+" style="fill: #f4f7fb; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font: 700 8px 'Times New Roman'; text-anchor: end" x="63.5949" y="79.461685" transform="rotate(-0 63.5949 79.461685)">Bass</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 70.341 85.04208 
+L 136.929 85.04208 
+L 136.929 70.29504 
+L 70.341 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="79.590435" transform="rotate(-0 103.635 79.590435)">G3 196Hz</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 136.929 85.04208 
+L 203.517 85.04208 
+L 203.517 70.29504 
+L 136.929 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_30">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="79.590435" transform="rotate(-0 170.223 79.590435)">E3 165Hz</text>
+    </g>
+    <g id="patch_32">
+     <path d="M 203.517 85.04208 
+L 270.105 85.04208 
+L 270.105 70.29504 
+L 203.517 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_31">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="79.590435" transform="rotate(-0 236.811 79.590435)">C3 131Hz</text>
+    </g>
+    <g id="patch_33">
+     <path d="M 270.105 85.04208 
+L 336.693 85.04208 
+L 336.693 70.29504 
+L 270.105 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_32">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="79.590435" transform="rotate(-0 303.399 79.590435)">C4 262Hz</text>
+    </g>
+    <g id="patch_34">
+     <path d="M 336.693 85.04208 
+L 403.281 85.04208 
+L 403.281 70.29504 
+L 336.693 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_33">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="79.590435" transform="rotate(-0 369.987 79.590435)">B3 247Hz</text>
+    </g>
+    <g id="patch_35">
+     <path d="M 403.281 85.04208 
+L 469.869 85.04208 
+L 469.869 70.29504 
+L 403.281 70.29504 
+z
+" style="fill: #ffffff; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_34">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="79.590435" transform="rotate(-0 436.575 79.590435)">A3 220Hz</text>
+    </g>
+    <g id="patch_36">
+     <path d="M 2.88 99.78912 
+L 70.341 99.78912 
+L 70.341 85.04208 
+L 2.88 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_35">
+     <text style="fill: #b85c38; font: 700 8px 'Times New Roman'; text-anchor: end" x="63.5949" y="94.216225" transform="rotate(-0 63.5949 94.216225)">Duration (beats)</text>
+    </g>
+    <g id="patch_37">
+     <path d="M 70.341 99.78912 
+L 136.929 99.78912 
+L 136.929 85.04208 
+L 70.341 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_36">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="103.635" y="94.337475" transform="rotate(-0 103.635 94.337475)">0.5</text>
+    </g>
+    <g id="patch_38">
+     <path d="M 136.929 99.78912 
+L 203.517 99.78912 
+L 203.517 85.04208 
+L 136.929 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_37">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="170.223" y="94.337475" transform="rotate(-0 170.223 94.337475)">0.5</text>
+    </g>
+    <g id="patch_39">
+     <path d="M 203.517 99.78912 
+L 270.105 99.78912 
+L 270.105 85.04208 
+L 203.517 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_38">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="236.811" y="94.337475" transform="rotate(-0 236.811 94.337475)">1</text>
+    </g>
+    <g id="patch_40">
+     <path d="M 270.105 99.78912 
+L 336.693 99.78912 
+L 336.693 85.04208 
+L 270.105 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_39">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="303.399" y="94.337475" transform="rotate(-0 303.399 94.337475)">1</text>
+    </g>
+    <g id="patch_41">
+     <path d="M 336.693 99.78912 
+L 403.281 99.78912 
+L 403.281 85.04208 
+L 336.693 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_40">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="369.987" y="94.337475" transform="rotate(-0 369.987 94.337475)">1</text>
+    </g>
+    <g id="patch_42">
+     <path d="M 403.281 99.78912 
+L 469.869 99.78912 
+L 469.869 85.04208 
+L 403.281 85.04208 
+z
+" style="fill: #fbf6f3; stroke: #d0d0d0; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_41">
+     <text style="font: 8px 'Times New Roman'; text-anchor: middle" x="436.575" y="94.337475" transform="rotate(-0 436.575 94.337475)">2</text>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>

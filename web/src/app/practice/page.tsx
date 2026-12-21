@@ -3,6 +3,8 @@
 import { useState, useRef, useCallback, useEffect, useMemo, type KeyboardEvent } from "react";
 import { Mic, Square, Sparkles, Timer, Music, Minus, Plus, Play } from "lucide-react";
 import { Card, Button } from "@/components/ui";
+import { CoachFeedbackPanel } from "@/components/coach-feedback";
+import type { GoldFeedbackExample } from "@/lib/coach-gold-examples";
 import { PitchVisualizer, ScoreRing } from "@/components/pitch-visualizer";
 import {
   createPitchMonitor,
@@ -11,6 +13,7 @@ import {
   type PitchAnalysisResult,
 } from "@/lib/pitch-analysis";
 import { analyzeRhythm, Metronome, type RhythmAnalysisResult } from "@/lib/rhythm-analysis";
+import { analyzeDynamics, type DynamicsAnalysisResult } from "@/lib/dynamics-analysis";
 import {
   DEMO_SCORE,
   getNotesForPart,
@@ -45,7 +48,13 @@ export default function PracticePage() {
   const [clarity, setClarity] = useState(0);
   const [pitchResult, setPitchResult] = useState<PitchAnalysisResult | null>(null);
   const [rhythmResult, setRhythmResult] = useState<RhythmAnalysisResult | null>(null);
+  const [dynamicsResult, setDynamicsResult] = useState<DynamicsAnalysisResult | null>(null);
   const [coachFeedback, setCoachFeedback] = useState<string | null>(null);
+  const [coachSessionId, setCoachSessionId] = useState<string | null>(null);
+  const [coachFeatures, setCoachFeatures] = useState<unknown>(null);
+  const [goldExamples, setGoldExamples] = useState<GoldFeedbackExample[]>([]);
+  const [choirId, setChoirId] = useState<string | null>(null);
+  const [memberId, setMemberId] = useState<string | null>(null);
   const [loadingCoach, setLoadingCoach] = useState(false);
   const [metronomeOn, setMetronomeOn] = useState(false);
   const [tempo, setTempo] = useState(100);
@@ -209,13 +218,19 @@ export default function PracticePage() {
       const buffer = await decodeAudioFile(blob);
       const pitch = analyzePitchFromBuffer(buffer, targets);
       const rhythm = analyzeRhythm(buffer, tempo);
+      const dynamics = analyzeDynamics(buffer, tempo);
       setPitchResult(pitch);
       setRhythmResult(rhythm);
-      await fetchCoachFeedback(pitch, rhythm);
+      setDynamicsResult(dynamics);
+      await fetchCoachFeedback(pitch, rhythm, dynamics);
     } else {
       setPitchResult(null);
       setRhythmResult(null);
+      setDynamicsResult(null);
       setCoachFeedback(null);
+      setCoachSessionId(null);
+      setCoachFeatures(null);
+      setGoldExamples([]);
       await recorderRef.current.start();
       setIsRecording(true);
     }
@@ -223,7 +238,8 @@ export default function PracticePage() {
 
   const fetchCoachFeedback = async (
     pitch: PitchAnalysisResult,
-    rhythm: RhythmAnalysisResult
+    rhythm: RhythmAnalysisResult,
+    dynamics: DynamicsAnalysisResult
   ) => {
     setLoadingCoach(true);
     try {
@@ -233,14 +249,19 @@ export default function PracticePage() {
         body: JSON.stringify({
           pieceTitle: "Star Spangled Banner (Measure 1-2)",
           voicePart: VOICE_LABELS[voicePart],
+          tempo,
           pitchAnalysis: pitch,
           rhythmAnalysis: rhythm,
+          dynamicsAnalysis: dynamics,
           choirId: await getChoirId(),
           memberId: await getMemberId(),
         }),
       });
       const data = await res.json();
       setCoachFeedback(data.feedback);
+      setCoachSessionId(data.sessionId ?? null);
+      setCoachFeatures(data.features ?? null);
+      setGoldExamples(data.goldExamples ?? []);
 
       if (data.sessionId) {
         await fetch("/api/journal", {
@@ -264,15 +285,26 @@ export default function PracticePage() {
   const getChoirId = useCallback(async () => {
     const res = await fetch("/api/choir");
     const data = await res.json();
-    return data.choir?.id;
+    const id = data.choir?.id ?? null;
+    setChoirId(id);
+    return id;
   }, []);
 
   const getMemberId = useCallback(async () => {
+    const meRes = await fetch("/api/auth/me");
+    const meData = await meRes.json();
+    if (meData.member?.id) {
+      setMemberId(meData.member.id);
+      return meData.member.id;
+    }
     const res = await fetch("/api/choir");
     const data = await res.json();
-    return data.choir?.members?.find(
-      (m: { email: string }) => m.email === "demo@hamelostudio.local"
-    )?.id;
+    const id =
+      data.choir?.members?.find(
+        (m: { email: string }) => m.email === "demo@hamelostudio.local"
+      )?.id ?? null;
+    setMemberId(id);
+    return id;
   }, []);
 
   return (
@@ -280,7 +312,7 @@ export default function PracticePage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white">Practice Room</h1>
         <p className="mt-2 text-gray-400">
-          Intelligent pitch analysis, rhythm coaching, and AI vocal guidance
+          Intelligent pitch, rhythm, and dynamics analysis with AI vocal guidance
         </p>
       </div>
 
@@ -506,6 +538,18 @@ export default function PracticePage() {
                       {formatPercent(pitchResult.stability)}
                     </p>
                   </div>
+                  <div className="rounded-lg bg-stage-dark/50 p-3">
+                    <p className="text-xs text-gray-400">Dynamic range</p>
+                    <p className="text-lg font-semibold text-white">
+                      {dynamicsResult ? `${dynamicsResult.dynamicRangeDb.toFixed(0)} dB` : "—"}
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-stage-dark/50 p-3">
+                    <p className="text-xs text-gray-400">Peak intensity</p>
+                    <p className="text-lg font-semibold text-white">
+                      {dynamicsResult ? `${dynamicsResult.peakDb.toFixed(0)} dB` : "—"}
+                    </p>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -557,6 +601,61 @@ export default function PracticePage() {
         </Card>
       )}
 
+      {dynamicsResult && (
+        <Card
+          title="Dynamics & Expression"
+          description="Detected from RMS intensity — not score-relative accuracy"
+          className="mt-6"
+        >
+          {dynamicsResult.events.length > 0 ? (
+            <div className="space-y-3">
+              {dynamicsResult.events.map((event, i) => (
+                <div
+                  key={`${event.type}-${event.startTime}-${i}`}
+                  className="rounded-lg border border-stage-border bg-stage-dark/50 p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    {event.severity === "low" ? (
+                      <span
+                        aria-label="low severity"
+                        className="inline-block rounded bg-yellow-500/20 px-2 py-0.5 text-xs font-bold text-yellow-300"
+                      >
+                        low
+                      </span>
+                    ) : (
+                      <span
+                        className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${
+                          event.severity === "high"
+                            ? "bg-red-500/20 text-red-400"
+                            : "bg-amber-500/20 text-amber-400"
+                        }`}
+                      >
+                        {event.severity}
+                      </span>
+                    )}
+                    <span className="inline-block rounded bg-stage-border/50 px-2 py-0.5 text-xs font-bold text-white">
+                      {event.type}
+                    </span>
+                    <span className="text-xs text-gray-400">
+                      {event.deltaDb.toFixed(0)} dB
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-gray-100">
+                    {event.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-gray-300">
+              {dynamicsResult.dynamicRangeDb < 4
+                ? "No accent, crescendo, or decrescendo detected — loudness stayed fairly even."
+                : "Loudness varied, but no clear accent spike or sustained crescendo/decrescendo was classified."}
+            </p>
+          )}
+        </Card>
+      )}
+
       {rhythmResult && rhythmResult.issues.length > 0 && (
         <Card title="Rhythm & Timing" className="mt-6">
           <div className="space-y-3">
@@ -583,9 +682,14 @@ export default function PracticePage() {
             Preparing your feedback…
           </div>
         ) : coachFeedback ? (
-          <div className="whitespace-pre-wrap text-gray-300 leading-relaxed">
-            {coachFeedback}
-          </div>
+          <CoachFeedbackPanel
+            feedback={coachFeedback}
+            sessionId={coachSessionId}
+            memberId={memberId}
+            choirId={choirId}
+            features={coachFeatures}
+            goldExamples={goldExamples}
+          />
         ) : (
           <p className="text-gray-500">
             Complete a recording to receive personalized rehearsal guidance from your AI

@@ -43,7 +43,7 @@ const features = [
     icon: Users,
     title: "Virtual Choir",
     description:
-      "Synchronize recordings from multiple singers into ensemble performances — rehearse together, remotely.",
+      "Mix remote takes, or open the acoustics lab: detune and delay SATB voices and watch beating, interference, and spectra.",
     href: "/virtual-choir",
   },
   {

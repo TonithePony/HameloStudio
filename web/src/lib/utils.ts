@@ -9,6 +9,16 @@ export function formatPercent(value: number): string {
   return `${Math.round(value * 100)}%`;
 }
 
+/** Relative change (current − previous) / previous. */
+export function relativeScoreDelta(current: number, previous: number): number | null {
+  if (previous <= 0) return null;
+  return (current - previous) / previous;
+}
+
+export function formatRelativePercent(delta: number, digits = 1): string {
+  return `${(delta * 100).toFixed(digits)}%`;
+}
+
 export function formatCents(cents: number): string {
   const sign = cents >= 0 ? "+" : "";
   return `${sign}${cents.toFixed(0)}¢`;

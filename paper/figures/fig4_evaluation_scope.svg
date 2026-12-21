@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="405.288pt" height="136.044pt" viewBox="0 0 405.288 136.044" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-28T21:37:49.247189</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.044 
+L 405.288 136.044 
+L 405.288 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.87292 127.30122 
+L 196.65108 127.30122 
+Q 199.847304 127.30122 199.847304 125.5641 
+L 199.847304 10.4799 
+Q 199.847304 8.74278 196.65108 8.74278 
+L 8.87292 8.74278 
+Q 5.676696 8.74278 5.676696 10.4799 
+L 5.676696 125.5641 
+Q 5.676696 127.30122 8.87292 127.30122 
+z
+" clip-path="url(#p465ae6673c)" style="fill: #f4f7fb; stroke: #1f4e79; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 208.63692 127.30122 
+L 396.41508 127.30122 
+Q 399.611304 127.30122 399.611304 125.5641 
+L 399.611304 10.4799 
+Q 399.611304 8.74278 396.41508 8.74278 
+L 208.63692 8.74278 
+Q 205.440696 8.74278 205.440696 10.4799 
+L 205.440696 125.5641 
+Q 205.440696 127.30122 208.63692 127.30122 
+z
+" clip-path="url(#p465ae6673c)" style="fill: #fbf6f3; stroke: #b85c38; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #1f4e79; font: 700 11px 'Times New Roman'; text-anchor: middle" x="102.762" y="21.3369" transform="rotate(-0 102.762 21.3369)">Computed (MIR)</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #b85c38; font: 700 11px 'Times New Roman'; text-anchor: middle" x="302.526" y="21.3369" transform="rotate(-0 302.526 21.3369)">Not evaluated (LLM)</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="18.86112" y="40.861772" transform="rotate(-0 18.86112 40.861772)">•  Pitch accuracy  (|cents| ≤ 30)</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="18.86112" y="56.061572" transform="rotate(-0 18.86112 56.061572)">•  Avg. cents deviation; pitch stability</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="18.86112" y="71.261372" transform="rotate(-0 18.86112 71.261372)">•  Rhythm score; tempo stability</text>
+   </g>
+   <g id="text_6">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="18.86112" y="86.461172" transform="rotate(-0 18.86112 86.461172)">•  Early / late onsets  (±50 ms)</text>
+   </g>
+   <g id="text_7">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="18.86112" y="101.660972" transform="rotate(-0 18.86112 101.660972)">•  Dynamics: accent, crescendo, decrescendo</text>
+   </g>
+   <g id="text_8">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="218.62512" y="40.861772" transform="rotate(-0 218.62512 40.861772)">•  Model: gpt-4o-mini</text>
+   </g>
+   <g id="text_9">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="218.62512" y="59.327109" transform="rotate(-0 218.62512 59.327109)">•  temperature = 0.3 (JSON Plan) and 0.2 (prose)</text>
+   </g>
+   <g id="text_10">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="218.62512" y="77.775572" transform="rotate(-0 218.62512 77.775572)">•  max_tokens = 400</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 9px 'Times New Roman'; text-anchor: start" x="218.62512" y="96.240909" transform="rotate(-0 218.62512 96.240909)">•  Input is JSON features instead of audio</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p465ae6673c">
+   <rect x="2.88" y="2.88" width="399.528" height="130.284"/>
+  </clipPath>
+ </defs>
+</svg>
