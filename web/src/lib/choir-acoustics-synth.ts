@@ -1,7 +1,8 @@
 import {
-  HARMONIC_COUNT,
+  SYNTH_PARTIALS,
   harmonicAmplitude,
   resolveSingers,
+  type DemoInstrumentId,
   type SingerState,
   type TuningId,
 } from "./choir-acoustics";
@@ -15,6 +16,7 @@ import type { VoicePart } from "./utils";
 export class ChoirAcousticsSynth {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private instrument: DemoInstrumentId = "piano";
   private voices = new Map<
     VoicePart,
     {
@@ -29,8 +31,13 @@ export class ChoirAcousticsSynth {
     return this.ctx !== null && this.ctx.state !== "closed";
   }
 
-  async start(singers: SingerState[], tuning: TuningId) {
+  async start(
+    singers: SingerState[],
+    tuning: TuningId,
+    instrument: DemoInstrumentId = "piano"
+  ) {
     this.stop();
+    this.instrument = instrument;
     this.ctx = new AudioContext();
     this.master = this.ctx.createGain();
     this.master.gain.value = 0.55;
@@ -43,7 +50,7 @@ export class ChoirAcousticsSynth {
       partGain.connect(this.master);
       const oscs: OscillatorNode[] = [];
       const harms: GainNode[] = [];
-      for (let k = 1; k <= HARMONIC_COUNT; k++) {
+      for (let k = 1; k <= SYNTH_PARTIALS; k++) {
         const osc = this.ctx.createOscillator();
         const harm = this.ctx.createGain();
         osc.type = "sine";
@@ -58,12 +65,17 @@ export class ChoirAcousticsSynth {
       this.voices.set(singer.part, { oscs, harms, delay, partGain });
     }
 
-    this.update(singers, tuning);
+    this.update(singers, tuning, instrument);
     if (this.ctx.state === "suspended") await this.ctx.resume();
   }
 
-  update(singers: SingerState[], tuning: TuningId) {
+  update(
+    singers: SingerState[],
+    tuning: TuningId,
+    instrument: DemoInstrumentId = this.instrument
+  ) {
     if (!this.ctx) return;
+    this.instrument = instrument;
     const resolved = resolveSingers(singers, tuning);
     const now = this.ctx.currentTime;
     for (const singer of resolved) {
@@ -71,12 +83,14 @@ export class ChoirAcousticsSynth {
       if (!voice) continue;
       voice.partGain.gain.setTargetAtTime(singer.gain > 0 ? 1 : 0, now, 0.02);
       voice.delay.delayTime.setTargetAtTime(Math.max(0, singer.delaySec), now, 0.02);
-      for (let k = 1; k <= HARMONIC_COUNT; k++) {
+      for (let k = 1; k <= SYNTH_PARTIALS; k++) {
         const osc = voice.oscs[k - 1];
         const harm = voice.harms[k - 1];
+        if (!osc || !harm) continue;
         const f0 = singer.f0 > 0 ? singer.f0 : 110;
         osc.frequency.setTargetAtTime(k * f0, now, 0.01);
-        const amp = singer.f0 > 0 ? harmonicAmplitude(k, singer.f0) * singer.gain : 0;
+        const amp =
+          singer.f0 > 0 ? harmonicAmplitude(k, singer.f0, instrument) * singer.gain : 0;
         harm.gain.setTargetAtTime(amp, now, 0.02);
       }
     }

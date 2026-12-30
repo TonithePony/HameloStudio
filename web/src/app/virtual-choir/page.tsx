@@ -5,6 +5,7 @@ import { Mic, Square, Users, Download, Play, Waves, AudioLines } from "lucide-re
 import { Card, Button } from "@/components/ui";
 import { ChoirAcousticsLab } from "@/components/choir-acoustics-lab";
 import { AcousticVisualizer } from "@/components/acoustic-visualizer";
+import type { DemoInstrumentId } from "@/lib/choir-acoustics";
 import {
   AudioRecorder,
   mixRecordings,
@@ -29,6 +30,7 @@ export default function VirtualChoirPage() {
   const [mixedUrl, setMixedUrl] = useState<string | null>(null);
   const [isMixing, setIsMixing] = useState(false);
   const [tab, setTab] = useState<"mix" | "acoustics" | "visualizer">("acoustics");
+  const [instrument, setInstrument] = useState<DemoInstrumentId>("piano");
 
   const recorderRef = useRef(new AudioRecorder());
 
@@ -131,8 +133,12 @@ export default function VirtualChoirPage() {
         </div>
       </div>
 
-      {tab === "acoustics" ? <ChoirAcousticsLab /> : null}
-      {tab === "visualizer" ? <AcousticVisualizer /> : null}
+      {tab === "acoustics" ? (
+        <ChoirAcousticsLab instrument={instrument} onInstrumentChange={setInstrument} />
+      ) : null}
+      {tab === "visualizer" ? (
+        <AcousticVisualizer instrument={instrument} onInstrumentChange={setInstrument} />
+      ) : null}
       {tab === "mix" ? (
         <>
       <div className="grid gap-6 lg:grid-cols-2">

@@ -1,10 +1,11 @@
 import { DEMO_SCORE, type ScoreNote } from "./score-data";
 import {
-  HARMONIC_COUNT,
   fft,
   harmonicAmplitude,
   nextPow2,
   soundingFrequency,
+  synthPartialCount,
+  type DemoInstrumentId,
   type SingerState,
   type TuningId,
 } from "./choir-acoustics";
@@ -43,8 +44,27 @@ export interface BannerMix {
   duration: number;
 }
 
-function noteEnvelope(into: number, dur: number): number {
+function noteEnvelope(
+  into: number,
+  dur: number,
+  instrument: DemoInstrumentId = "default"
+): number {
   if (into < 0 || into > dur) return 0;
+  if (instrument === "piano") {
+    const attack = 0.004;
+    if (into < attack) return into / attack;
+    const decay = Math.exp(-2.6 * (into - attack));
+    const release = Math.min(0.06, dur * 0.22);
+    const rel = into > dur - release ? Math.max(0, (dur - into) / release) : 1;
+    return decay * rel;
+  }
+  if (instrument === "string") {
+    const attack = 0.08;
+    const release = Math.min(0.14, dur * 0.28);
+    if (into < attack) return into / attack;
+    if (into > dur - release) return Math.max(0, (dur - into) / release);
+    return 1;
+  }
   const attack = 0.012;
   const release = Math.min(0.05, dur * 0.25);
   if (into < attack) return into / attack;
@@ -65,7 +85,8 @@ function activeNote(notes: ScoreNote[], tAbs: number, beat: number): ScoreNote |
 export function synthesizeBanner(
   singers: SingerState[],
   tuning: TuningId,
-  sampleRate = 22050
+  sampleRate = 22050,
+  instrument: DemoInstrumentId = "piano"
 ): BannerMix {
   const beat = 60 / BANNER_TEMPO;
   const minDelay = Math.min(...singers.map((s) => s.delayMs), 0) / 1000;
@@ -92,18 +113,19 @@ export function synthesizeBanner(
       if (i1 <= i0) continue;
       const f0 = soundingFrequency(note.pitch, tuning, tonic, singer.cents);
       const tau0 = i0 / sampleRate - delay;
-      const amps = new Float32Array(HARMONIC_COUNT);
-      const phases = new Float64Array(HARMONIC_COUNT);
-      const incs = new Float64Array(HARMONIC_COUNT);
-      for (let k = 1; k <= HARMONIC_COUNT; k++) {
-        amps[k - 1] = harmonicAmplitude(k, f0);
+      const kMax = synthPartialCount(instrument);
+      const amps = new Float32Array(kMax);
+      const phases = new Float64Array(kMax);
+      const incs = new Float64Array(kMax);
+      for (let k = 1; k <= kMax; k++) {
+        amps[k - 1] = harmonicAmplitude(k, f0, instrument);
         incs[k - 1] = (k * f0) / sampleRate;
         phases[k - 1] = k * f0 * tau0 + phiCycles;
       }
       for (let i = i0; i < i1; i++) {
-        const env = noteEnvelope(i / sampleRate - mixStart, noteDur);
+        const env = noteEnvelope(i / sampleRate - mixStart, noteDur, instrument);
         let x = 0;
-        for (let h = 0; h < HARMONIC_COUNT; h++) {
+        for (let h = 0; h < kMax; h++) {
           if (amps[h] > 0) x += amps[h] * sineCycles(phases[h]);
           phases[h] += incs[h];
         }
@@ -173,6 +195,15 @@ export function pyinWindow(
     });
   }
   return frames;
+}
+
+export function estimatePyinF0(
+  frame: ArrayLike<number>,
+  sampleRate: number,
+  fmin = 80,
+  fmax = 900
+) {
+  return pyinFrame(frame, sampleRate, fmin, fmax);
 }
 
 function pyinFrame(
@@ -436,6 +467,16 @@ export function spectrogramHop(sampleCount: number): number {
 
 export function pyinHopSec(durationSec: number): number {
   return Math.max(0.014, durationSec / 350);
+}
+
+/** pYIN-style F0 track over a whole buffer (recording time starts at 0). */
+export function pyinTrack(
+  samples: Float32Array,
+  sampleRate: number,
+  hopSec?: number
+): YinFrame[] {
+  const duration = samples.length / sampleRate;
+  return pyinWindow(samples, sampleRate, 0, duration, hopSec ?? pyinHopSec(duration));
 }
 
 const LPC_ORDER = 24;

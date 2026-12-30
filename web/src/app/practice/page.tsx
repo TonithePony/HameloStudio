@@ -7,11 +7,16 @@ import { CoachFeedbackPanel } from "@/components/coach-feedback";
 import type { GoldFeedbackExample } from "@/lib/coach-gold-examples";
 import { PitchVisualizer, ScoreRing } from "@/components/pitch-visualizer";
 import {
+  PracticePyinGraph,
+  type UserF0Frame,
+} from "@/components/practice-pyin-graph";
+import {
   createPitchMonitor,
   analyzePitchFromBuffer,
   decodeAudioFile,
   type PitchAnalysisResult,
 } from "@/lib/pitch-analysis";
+import { estimatePyinF0, pyinTrack } from "@/lib/choir-acoustics-dsp";
 import { analyzeRhythm, Metronome, type RhythmAnalysisResult } from "@/lib/rhythm-analysis";
 import { analyzeDynamics, type DynamicsAnalysisResult } from "@/lib/dynamics-analysis";
 import {
@@ -21,6 +26,7 @@ import {
   AudioRecorder,
   DemoPianoPlayer,
 } from "@/lib/audio-engine";
+import { scoreNoteAt } from "@/lib/score-data";
 import { VOICE_PARTS, VOICE_LABELS, type VoicePart, formatPercent } from "@/lib/utils";
 
 const MIN_TEMPO = 40;
@@ -62,6 +68,13 @@ export default function PracticePage() {
   const [partVolumes, setPartVolumes] = useState(DEFAULT_PART_VOLUMES);
   const [demoPlaying, setDemoPlaying] = useState(false);
   const [demoProgress, setDemoProgress] = useState(0);
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const [recordStartedAt, setRecordStartedAt] = useState<number | null>(null);
+  const [userF0, setUserF0] = useState<UserF0Frame[]>([]);
+  const [graphSaved, setGraphSaved] = useState(false);
+  const [savingGraph, setSavingGraph] = useState(false);
+  const [recordError, setRecordError] = useState<string | null>(null);
+  const [recordSession, setRecordSession] = useState(0);
 
   const monitorRef = useRef<ReturnType<typeof createPitchMonitor> | null>(null);
   const recorderRef = useRef(new AudioRecorder());
@@ -69,6 +82,11 @@ export default function PracticePage() {
   const demoPlayerRef = useRef(new DemoPianoPlayer());
   const demoRafRef = useRef<number | null>(null);
   const scrubbingRef = useRef(false);
+  const cancelCountdownRef = useRef(false);
+  const recordPhaseRef = useRef<"idle" | "countdown" | "recording">("idle");
+  const liveTapCleanupRef = useRef<(() => void) | null>(null);
+  const liveFramesRef = useRef<UserF0Frame[]>([]);
+  const pitchWindowsRef = useRef(notesToTargets(getNotesForPart(DEMO_SCORE, voicePart), tempo));
 
   const partNotes = getNotesForPart(DEMO_SCORE, voicePart);
   const targets = notesToTargets(partNotes, tempo);
@@ -107,8 +125,59 @@ export default function PracticePage() {
       metronomeRef.current.stop();
       demoPlayerRef.current.stop();
       stopDemoProgressLoop();
+      liveTapCleanupRef.current?.();
     };
   }, []);
+
+  const stopLiveTap = () => {
+    liveTapCleanupRef.current?.();
+    liveTapCleanupRef.current = null;
+    setRecordStartedAt(null);
+  };
+
+  const attachLivePyin = (stream: MediaStream) => {
+    const ctx = new AudioContext();
+    const source = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0;
+    source.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    const started = performance.now();
+    const handle = { raf: 0, stopped: false };
+    let last = 0;
+    liveFramesRef.current = [];
+    setRecordStartedAt(started);
+    void ctx.resume();
+
+    const tick = (now: number) => {
+      if (handle.stopped) return;
+      handle.raf = requestAnimationFrame(tick);
+      if (now - last < 40) return;
+      last = now;
+      const t = (now - started) / 1000;
+      if (!scoreNoteAt(t, pitchWindowsRef.current)) return;
+      analyser.getFloatTimeDomainData(buf);
+      let energy = 0;
+      for (let i = 0; i < buf.length; i++) energy += buf[i] * buf[i];
+      const rms = Math.sqrt(energy / buf.length);
+      if (rms < 0.004) return;
+      const est = estimatePyinF0(buf, ctx.sampleRate);
+      if (est.voicing < 0.18 || est.f0 < 85 || est.f0 > 900) return;
+      liveFramesRef.current.push({
+        time: t,
+        f0: est.f0,
+        voicing: est.voicing,
+      });
+      setUserF0(liveFramesRef.current.slice());
+    };
+    handle.raf = requestAnimationFrame(tick);
+    liveTapCleanupRef.current = () => {
+      handle.stopped = true;
+      cancelAnimationFrame(handle.raf);
+      void ctx.close();
+    };
+  };
 
   const toggleMonitor = async () => {
     if (isMonitoring) {
@@ -211,11 +280,36 @@ export default function PracticePage() {
     demoPlayerRef.current.setPartVolume(part, volume);
   };
 
-  const handleRecord = async () => {
-    if (isRecording) {
-      setIsRecording(false);
+  const sleep = (ms: number) =>
+    new Promise<void>((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+
+  const finishRecording = async () => {
+    recordPhaseRef.current = "idle";
+    setIsRecording(false);
+    stopLiveTap();
+    setSavingGraph(true);
+    let buffer: AudioBuffer | null = null;
+    try {
       const blob = await recorderRef.current.stop();
-      const buffer = await decodeAudioFile(blob);
+      buffer = await decodeAudioFile(blob);
+      const samples = new Float32Array(buffer.getChannelData(0));
+      const tracked = pyinTrack(samples, buffer.sampleRate).filter((frame) =>
+        scoreNoteAt(frame.time, pitchWindowsRef.current)
+      );
+      liveFramesRef.current = tracked;
+      setUserF0(tracked);
+      setGraphSaved(true);
+    } catch {
+      setUserF0(liveFramesRef.current.slice());
+      setGraphSaved(true);
+      setRecordError("Could not decode the recording. The live pYIN trace was saved.");
+      setSavingGraph(false);
+      return;
+    }
+    setSavingGraph(false);
+    try {
       const pitch = analyzePitchFromBuffer(buffer, targets);
       const rhythm = analyzeRhythm(buffer, tempo);
       const dynamics = analyzeDynamics(buffer, tempo);
@@ -223,16 +317,75 @@ export default function PracticePage() {
       setRhythmResult(rhythm);
       setDynamicsResult(dynamics);
       await fetchCoachFeedback(pitch, rhythm, dynamics);
-    } else {
-      setPitchResult(null);
-      setRhythmResult(null);
-      setDynamicsResult(null);
-      setCoachFeedback(null);
-      setCoachSessionId(null);
-      setCoachFeatures(null);
-      setGoldExamples([]);
-      await recorderRef.current.start();
+    } catch {
+      setRecordError("Graph saved, but analysis could not finish.");
+    }
+  };
+
+  const handleRecord = async () => {
+    if (recordPhaseRef.current === "countdown") {
+      cancelCountdownRef.current = true;
+      recordPhaseRef.current = "idle";
+      setCountdown(null);
+      return;
+    }
+
+    if (recordPhaseRef.current === "recording" || isRecording) {
+      await finishRecording();
+      return;
+    }
+
+    cancelCountdownRef.current = false;
+    recordPhaseRef.current = "countdown";
+    setRecordError(null);
+    setPitchResult(null);
+    setRhythmResult(null);
+    setDynamicsResult(null);
+    setCoachFeedback(null);
+    setCoachSessionId(null);
+    setCoachFeatures(null);
+    setGoldExamples([]);
+    liveFramesRef.current = [];
+    pitchWindowsRef.current = notesToTargets(partNotes, tempo);
+    setUserF0([]);
+    setGraphSaved(false);
+    setSavingGraph(false);
+    setRecordStartedAt(null);
+    setRecordSession((n) => n + 1);
+
+    demoPlayerRef.current.stop();
+    stopDemoProgressLoop();
+    setDemoPlaying(false);
+    setDemoProgress(0);
+
+    for (const n of [3, 2, 1] as const) {
+      if (cancelCountdownRef.current) {
+        setCountdown(null);
+        recordPhaseRef.current = "idle";
+        return;
+      }
+      setCountdown(n);
+      await sleep(1000);
+    }
+    if (cancelCountdownRef.current) {
+      setCountdown(null);
+      recordPhaseRef.current = "idle";
+      return;
+    }
+    setCountdown(null);
+
+    try {
+      if (isMonitoring) {
+        monitorRef.current?.stop();
+        setIsMonitoring(false);
+      }
+      const stream = await recorderRef.current.start();
+      attachLivePyin(stream);
+      recordPhaseRef.current = "recording";
       setIsRecording(true);
+    } catch {
+      recordPhaseRef.current = "idle";
+      setRecordError("Microphone access is required to record.");
     }
   };
 
@@ -392,15 +545,19 @@ export default function PracticePage() {
             <Button
               variant={isMonitoring ? "danger" : "primary"}
               onClick={toggleMonitor}
+              disabled={isRecording || countdown !== null || savingGraph}
             >
               <Mic className="h-4 w-4" />
               {isMonitoring ? "Stop Monitor" : "Start Monitor"}
             </Button>
             <Button
-              variant={isRecording ? "danger" : "secondary"}
+              variant={isRecording || countdown !== null ? "danger" : "secondary"}
               onClick={handleRecord}
+              disabled={savingGraph}
             >
-              {isRecording ? (
+              {countdown !== null ? (
+                <>Cancel</>
+              ) : isRecording ? (
                 <>
                   <Square className="h-4 w-4" /> Stop Recording
                 </>
@@ -411,11 +568,34 @@ export default function PracticePage() {
               )}
             </Button>
           </div>
-          {isRecording && (
-            <p className="mt-3 animate-pulse-soft text-sm text-red-400">
-              Recording… sing the demo melody for your part
+          {countdown !== null && (
+            <p className="mt-3 text-sm text-choir-300">
+              Get ready… recording starts after 1
             </p>
           )}
+          {isRecording && (
+            <p className="mt-3 animate-pulse-soft text-sm text-red-400">
+              Recording… pitch is scored only while a note is written
+            </p>
+          )}
+          {savingGraph && (
+            <p className="mt-3 text-sm text-gray-400">Saving pYIN graph…</p>
+          )}
+          {recordError && (
+            <p className="mt-3 text-sm text-red-400">{recordError}</p>
+          )}
+          <PracticePyinGraph
+            voicePart={voicePart}
+            notes={partNotes}
+            tempo={tempo}
+            songDuration={demoDuration}
+            recording={isRecording}
+            recordingStartedAt={recordStartedAt}
+            countdown={countdown}
+            userFrames={userF0}
+            saved={graphSaved}
+            sessionId={recordSession}
+          />
         </Card>
 
         <div className="grid gap-6 lg:grid-rows-2">

@@ -32,11 +32,17 @@ const config: Config = {
         "pulse-soft": "pulse-soft 2s ease-in-out infinite",
         "fade-in": "fade-in 0.5s ease-out",
         "hero-reveal": "hero-reveal 4s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "countdown-pop": "countdown-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
       keyframes: {
         "pulse-soft": {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.7" },
+        },
+        "countdown-pop": {
+          "0%": { opacity: "0", transform: "scale(0.42)" },
+          "32%": { opacity: "1", transform: "scale(1.12)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
         },
         "fade-in": {
           "0%": { opacity: "0", transform: "translateY(8px)" },

@@ -43,10 +43,30 @@ export function getNotesForPart(notes: ScoreNote[], part: VoicePart): ScoreNote[
   return notes.filter((n) => n.voicePart === part).sort((a, b) => a.startBeat - b.startBeat);
 }
 
-export function notesToTargets(notes: ScoreNote[], tempo: number): { time: number; note: string }[] {
+export interface PitchTarget {
+  time: number;
+  duration: number;
+  note: string;
+}
+
+export function notesToTargets(notes: ScoreNote[], tempo: number): PitchTarget[] {
   const beatDuration = 60 / tempo;
   return notes.map((n) => ({
     time: n.startBeat * beatDuration,
+    duration: n.duration * beatDuration,
     note: n.pitch,
   }));
+}
+
+export function scoreNoteAt(
+  time: number,
+  targets: PitchTarget[],
+  padSec = 0.04
+): PitchTarget | null {
+  for (const target of targets) {
+    if (time >= target.time - padSec && time < target.time + target.duration + padSec) {
+      return target;
+    }
+  }
+  return null;
 }

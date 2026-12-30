@@ -318,7 +318,7 @@ export class AudioRecorder {
   private mediaRecorder: MediaRecorder | null = null;
   private chunks: Blob[] = [];
 
-  async start(): Promise<void> {
+  async start(): Promise<MediaStream> {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     this.mediaRecorder = new MediaRecorder(stream);
     this.chunks = [];
@@ -326,6 +326,7 @@ export class AudioRecorder {
       if (e.data.size > 0) this.chunks.push(e.data);
     };
     this.mediaRecorder.start(100);
+    return stream;
   }
 
   stop(): Promise<Blob> {

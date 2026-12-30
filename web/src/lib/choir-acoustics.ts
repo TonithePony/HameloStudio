@@ -2,6 +2,22 @@ import { noteToFrequency, VOICE_PARTS, type VoicePart } from "./utils";
 
 /** Harmonics in the singer model (k = 1 … K). */
 export const HARMONIC_COUNT = 8;
+/** Extra partials for piano / string playback so the timbre is recognizable. */
+export const SYNTH_PARTIALS = 16;
+
+export type DemoInstrumentId = "piano" | "string" | "default";
+
+export const DEMO_INSTRUMENTS: DemoInstrumentId[] = ["piano", "string", "default"];
+
+export const DEMO_INSTRUMENT_LABELS: Record<DemoInstrumentId, string> = {
+  piano: "Piano",
+  string: "String",
+  default: "Default (voice)",
+};
+
+export function synthPartialCount(instrument: DemoInstrumentId): number {
+  return instrument === "default" ? HARMONIC_COUNT : SYNTH_PARTIALS;
+}
 
 export type TuningId = "equal" | "just" | "pythagorean";
 
@@ -124,10 +140,21 @@ export function soundingFrequency(
   return tunedFrequency(note, tuning, tonicNote) * 2 ** (cents / 1200);
 }
 
-/** Spectral envelope: 1/k rolloff plus a singer's-formant bump near 2.8 kHz. */
-export function harmonicAmplitude(k: number, f0: number): number {
+/** Spectral envelope of one partial. Default is the singer model (1/k + ~2.8 kHz bump). */
+export function harmonicAmplitude(
+  k: number,
+  f0: number,
+  instrument: DemoInstrumentId = "default"
+): number {
   const f = k * f0;
   if (f < 20 || f > 8000) return 0;
+  if (instrument === "piano") {
+    const hammer = k % 2 === 1 ? 1 : 0.7;
+    return (1 / (k * k)) * hammer * Math.exp(-0.0016 * f) * 2.4;
+  }
+  if (instrument === "string") {
+    return (1 / k) * Math.exp(-0.0004 * f) * 1.2;
+  }
   const rolloff = 1 / k;
   const formant = Math.exp(-0.5 * ((Math.log(f) - Math.log(2800)) / 0.5) ** 2);
   return rolloff * (0.5 + 0.85 * formant);
@@ -210,14 +237,19 @@ export function beatPairs(resolved: ResolvedSinger[], maxHz = 18): BeatPair[] {
 }
 
 /** Instantaneous mix: x(t) = Σ_i Σ_k A_ik sin(2π k f_i (t − τ_i)). */
-export function sampleMix(t: number, resolved: ResolvedSinger[]): number {
+export function sampleMix(
+  t: number,
+  resolved: ResolvedSinger[],
+  instrument: DemoInstrumentId = "default"
+): number {
   let x = 0;
+  const kMax = synthPartialCount(instrument);
   for (const singer of resolved) {
     if (singer.gain <= 0 || singer.f0 <= 0) continue;
     const tau = t - singer.delaySec;
     if (tau < 0) continue;
-    for (let k = 1; k <= HARMONIC_COUNT; k++) {
-      const amp = harmonicAmplitude(k, singer.f0);
+    for (let k = 1; k <= kMax; k++) {
+      const amp = harmonicAmplitude(k, singer.f0, instrument);
       if (amp <= 0) continue;
       x += singer.gain * amp * Math.sin(2 * Math.PI * k * singer.f0 * tau);
     }
@@ -225,13 +257,18 @@ export function sampleMix(t: number, resolved: ResolvedSinger[]): number {
   return x;
 }
 
-export function sampleSinger(t: number, singer: ResolvedSinger): number {
+export function sampleSinger(
+  t: number,
+  singer: ResolvedSinger,
+  instrument: DemoInstrumentId = "default"
+): number {
   if (singer.gain <= 0 || singer.f0 <= 0) return 0;
   const tau = t - singer.delaySec;
   if (tau < 0) return 0;
   let x = 0;
-  for (let k = 1; k <= HARMONIC_COUNT; k++) {
-    const amp = harmonicAmplitude(k, singer.f0);
+  const kMax = synthPartialCount(instrument);
+  for (let k = 1; k <= kMax; k++) {
+    const amp = harmonicAmplitude(k, singer.f0, instrument);
     if (amp <= 0) continue;
     x += singer.gain * amp * Math.sin(2 * Math.PI * k * singer.f0 * tau);
   }
@@ -241,12 +278,13 @@ export function sampleSinger(t: number, singer: ResolvedSinger): number {
 export function mixBuffer(
   resolved: ResolvedSinger[],
   sampleRate: number,
-  durationSec: number
+  durationSec: number,
+  instrument: DemoInstrumentId = "default"
 ): Float32Array {
   const n = Math.max(1, Math.floor(sampleRate * durationSec));
   const out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    out[i] = sampleMix(i / sampleRate, resolved);
+    out[i] = sampleMix(i / sampleRate, resolved, instrument);
   }
   return out;
 }

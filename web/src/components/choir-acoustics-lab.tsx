@@ -5,6 +5,8 @@ import { Play, Square, Waves } from "lucide-react";
 import { Button, Card } from "@/components/ui";
 import {
   C_MAJOR_CHORD,
+  DEMO_INSTRUMENTS,
+  DEMO_INSTRUMENT_LABELS,
   DEMO_LANDING_CHORD,
   SINGER_NOTE_CHOICES,
   TUNING_LABELS,
@@ -16,6 +18,7 @@ import {
   sampleMix,
   sampleSinger,
   spectrum,
+  type DemoInstrumentId,
   type SingerState,
   type TuningId,
 } from "@/lib/choir-acoustics";
@@ -65,7 +68,8 @@ function drawWaveform(
   singers: ReturnType<typeof resolveSingers>,
   overlay: VoicePart[],
   t0: number,
-  windowSec: number
+  windowSec: number,
+  instrument: DemoInstrumentId
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -88,13 +92,13 @@ function drawWaveform(
     series.push({
       color: VOICE_COLORS[part],
       width: 1.2,
-      sample: (t) => sampleSinger(t, singer),
+      sample: (t) => sampleSinger(t, singer, instrument),
     });
   }
   series.push({
     color: "#e2e8f0",
     width: 1.8,
-    sample: (t) => sampleMix(t, singers),
+    sample: (t) => sampleMix(t, singers, instrument),
   });
 
   let peak = 0.08;
@@ -145,7 +149,13 @@ function drawSpectrum(canvas: HTMLCanvasElement, mag: { hz: number; mag: number 
   }
 }
 
-export function ChoirAcousticsLab() {
+export function ChoirAcousticsLab({
+  instrument,
+  onInstrumentChange,
+}: {
+  instrument: DemoInstrumentId;
+  onInstrumentChange: (id: DemoInstrumentId) => void;
+}) {
   const [singers, setSingers] = useState<SingerState[]>(() => defaultSingers());
   const [tuning, setTuning] = useState<TuningId>("equal");
   const [playing, setPlaying] = useState(false);
@@ -161,8 +171,8 @@ export function ChoirAcousticsLab() {
   const intervals = useMemo(() => intervalTable(resolved), [resolved]);
 
   useEffect(() => {
-    if (synthRef.current.playing) synthRef.current.update(singers, tuning);
-  }, [singers, tuning]);
+    if (synthRef.current.playing) synthRef.current.update(singers, tuning, instrument);
+  }, [singers, tuning, instrument]);
 
   useEffect(() => {
     return () => synthRef.current.stop();
@@ -180,13 +190,13 @@ export function ChoirAcousticsLab() {
         wave.width = Math.max(1, Math.floor(rect.width * dpr));
         wave.height = Math.max(1, Math.floor(rect.height * dpr));
         const windowSec = beats[0] ? Math.min(0.6, Math.max(0.12, 3 / beats[0].beatHz)) : 0.18;
-        drawWaveform(wave, resolved, overlay, tRef.current, windowSec);
+        drawWaveform(wave, resolved, overlay, tRef.current, windowSec, instrument);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [resolved, overlay, beats]);
+  }, [resolved, overlay, beats, instrument]);
 
   useEffect(() => {
     const canvas = specRef.current;
@@ -195,9 +205,9 @@ export function ChoirAcousticsLab() {
     const rect = canvas.getBoundingClientRect();
     canvas.width = Math.max(1, Math.floor(rect.width * dpr));
     canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    const buf = mixBuffer(resolved, 44100, 0.18);
+    const buf = mixBuffer(resolved, 44100, 0.18, instrument);
     drawSpectrum(canvas, spectrum(buf, 44100, 3500));
-  }, [resolved]);
+  }, [resolved, instrument]);
 
   const togglePlay = async () => {
     if (playing) {
@@ -206,7 +216,7 @@ export function ChoirAcousticsLab() {
       return;
     }
     setPlaying(true);
-    await synthRef.current.start(singers, tuning);
+    await synthRef.current.start(singers, tuning, instrument);
   };
 
   const loadPreset = (id: PresetId) => {
@@ -248,6 +258,20 @@ export function ChoirAcousticsLab() {
               </>
             )}
           </Button>
+          <label className="text-sm text-gray-400">
+            Select demo instruments
+            <select
+              value={instrument}
+              onChange={(e) => onInstrumentChange(e.target.value as DemoInstrumentId)}
+              className="ml-2 rounded-lg border border-stage-border bg-stage-dark px-2 py-1.5 text-sm text-white"
+            >
+              {DEMO_INSTRUMENTS.map((id) => (
+                <option key={id} value={id}>
+                  {DEMO_INSTRUMENT_LABELS[id]}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="text-sm text-gray-400">
             Tuning
             <select

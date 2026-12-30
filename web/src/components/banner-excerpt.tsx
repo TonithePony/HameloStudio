@@ -18,7 +18,13 @@ import {
   type BannerMix,
   type VocalResonance,
 } from "@/lib/choir-acoustics-dsp";
-import type { SingerState, TuningId } from "@/lib/choir-acoustics";
+import {
+  DEMO_INSTRUMENTS,
+  DEMO_INSTRUMENT_LABELS,
+  type DemoInstrumentId,
+  type SingerState,
+  type TuningId,
+} from "@/lib/choir-acoustics";
 import { VOICE_COLORS, VOICE_LABELS, type VoicePart } from "@/lib/utils";
 
 class ExcerptPlayer {
@@ -286,25 +292,30 @@ const MEDIA_ACCEPT =
 export function BannerExcerpt({
   singers,
   tuning,
+  instrument = "piano",
+  onInstrumentChange,
   onListen,
   chordPlaying = false,
   onUsingUpload,
 }: {
   singers: SingerState[];
   tuning: TuningId;
+  instrument?: DemoInstrumentId;
+  onInstrumentChange?: (id: DemoInstrumentId) => void;
   onListen?: () => void;
   chordPlaying?: boolean;
   onUsingUpload?: (using: boolean) => void;
 }) {
   const deferredSingers = useDeferredValue(singers);
   const deferredTuning = useDeferredValue(tuning);
+  const deferredInstrument = useDeferredValue(instrument);
   const [upload, setUpload] = useState<(BannerMix & { name: string }) | null>(null);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const demoMix = useMemo(
-    () => synthesizeBanner(deferredSingers, deferredTuning),
-    [deferredSingers, deferredTuning]
+    () => synthesizeBanner(deferredSingers, deferredTuning, 22050, deferredInstrument),
+    [deferredSingers, deferredTuning, deferredInstrument]
   );
   const mix = upload ?? demoMix;
   const peaks = useMemo(() => overviewPeaks(mix.samples), [mix]);
@@ -517,6 +528,22 @@ export function BannerExcerpt({
             </>
           )}
         </Button>
+        {!upload && onInstrumentChange ? (
+          <label className="text-sm text-gray-400">
+            Select demo instruments
+            <select
+              value={instrument}
+              onChange={(e) => onInstrumentChange(e.target.value as DemoInstrumentId)}
+              className="ml-2 rounded-lg border border-stage-border bg-stage-dark px-2 py-1.5 text-sm text-white"
+            >
+              {DEMO_INSTRUMENTS.map((id) => (
+                <option key={id} value={id}>
+                  {DEMO_INSTRUMENT_LABELS[id]}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <span className="font-mono text-sm text-choir-300">
           t = {graphAt.toFixed(2)} s / {mix.duration.toFixed(2)} s
         </span>

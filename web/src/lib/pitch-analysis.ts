@@ -53,7 +53,7 @@ function noteToMidi(note: string): number {
 
 export function analyzePitchFromBuffer(
   audioBuffer: AudioBuffer,
-  targetNotes?: { time: number; note: string }[]
+  targetNotes?: { time: number; note: string; duration?: number }[]
 ): PitchAnalysisResult {
   const sampleRate = audioBuffer.sampleRate;
   const channelData = audioBuffer.getChannelData(0);
@@ -70,12 +70,11 @@ export function analyzePitchFromBuffer(
       const { note, cents } = freqToNote(frequency);
       const frame: PitchFrame = { time, frequency, clarity, note, cents };
       if (targetNotes?.length) {
-        const target = findNearestTarget(time, targetNotes);
-        if (target) {
-          frame.targetNote = target.note;
-          const targetFreq = 440 * Math.pow(2, (noteToMidi(target.note) - 69) / 12);
-          frame.targetCents = 1200 * Math.log2(frequency / targetFreq);
-        }
+        const target = findActiveTarget(time, targetNotes);
+        if (!target) continue;
+        frame.targetNote = target.note;
+        const targetFreq = 440 * Math.pow(2, (noteToMidi(target.note) - 69) / 12);
+        frame.targetCents = 1200 * Math.log2(frequency / targetFreq);
       }
       frames.push(frame);
     }
@@ -84,20 +83,17 @@ export function analyzePitchFromBuffer(
   return buildAnalysis(frames);
 }
 
-function findNearestTarget(
+function findActiveTarget(
   time: number,
-  targets: { time: number; note: string }[]
-): { time: number; note: string } | null {
-  let best = targets[0];
-  let bestDist = Math.abs(time - best.time);
-  for (const t of targets) {
-    const d = Math.abs(time - t.time);
-    if (d < bestDist) {
-      bestDist = d;
-      best = t;
+  targets: { time: number; note: string; duration?: number }[]
+): { time: number; note: string; duration?: number } | null {
+  for (const target of targets) {
+    const duration = target.duration ?? 0.3;
+    if (time >= target.time - 0.04 && time < target.time + duration + 0.04) {
+      return target;
     }
   }
-  return bestDist < 0.3 ? best : null;
+  return null;
 }
 
 function buildAnalysis(frames: PitchFrame[]): PitchAnalysisResult {
@@ -111,7 +107,9 @@ function buildAnalysis(frames: PitchFrame[]): PitchAnalysisResult {
     };
   }
 
-  const deviations = frames.map((f) =>
+  const scored = frames.filter((f) => f.targetCents !== undefined);
+  const used = scored.length ? scored : frames;
+  const deviations = used.map((f) =>
     f.targetCents !== undefined ? Math.abs(f.targetCents) : Math.abs(f.cents)
   );
   const avgCentsDeviation =

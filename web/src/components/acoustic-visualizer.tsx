@@ -6,12 +6,19 @@ import { BannerExcerpt } from "@/components/banner-excerpt";
 import {
   TUNING_LABELS,
   defaultSingers,
+  type DemoInstrumentId,
   type SingerState,
   type TuningId,
 } from "@/lib/choir-acoustics";
 import { VOICE_COLORS, VOICE_LABELS, type VoicePart } from "@/lib/utils";
 
-export function AcousticVisualizer() {
+export function AcousticVisualizer({
+  instrument,
+  onInstrumentChange,
+}: {
+  instrument: DemoInstrumentId;
+  onInstrumentChange: (id: DemoInstrumentId) => void;
+}) {
   const [singers, setSingers] = useState<SingerState[]>(() => defaultSingers());
   const [tuning, setTuning] = useState<TuningId>("equal");
   const [usingUpload, setUsingUpload] = useState(false);
@@ -25,6 +32,8 @@ export function AcousticVisualizer() {
       <BannerExcerpt
         singers={singers}
         tuning={tuning}
+        instrument={instrument}
+        onInstrumentChange={onInstrumentChange}
         onUsingUpload={setUsingUpload}
       />
 
