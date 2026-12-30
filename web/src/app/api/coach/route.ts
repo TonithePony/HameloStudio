@@ -42,28 +42,32 @@ export async function POST(request: NextRequest) {
 
     let history: SessionHistoryItem[] = [];
     if (memberId) {
-      const prior = await prisma.rehearsalSession.findMany({
-        where: {
-          memberId,
-          pitchScore: { not: null },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 3,
-        select: {
-          createdAt: true,
-          title: true,
-          pitchScore: true,
-          rhythmScore: true,
-          patterns: true,
-        },
-      });
-      history = prior.map((session) => ({
-        date: session.createdAt.toISOString().slice(0, 10),
-        title: session.title,
-        pitchScore: session.pitchScore,
-        rhythmScore: session.rhythmScore,
-        patterns: parsePatterns(session.patterns),
-      }));
+      try {
+        const prior = await prisma.rehearsalSession.findMany({
+          where: {
+            memberId,
+            pitchScore: { not: null },
+          },
+          orderBy: { createdAt: "desc" },
+          take: 3,
+          select: {
+            createdAt: true,
+            title: true,
+            pitchScore: true,
+            rhythmScore: true,
+            patterns: true,
+          },
+        });
+        history = prior.map((session) => ({
+          date: session.createdAt.toISOString().slice(0, 10),
+          title: session.title,
+          pitchScore: session.pitchScore,
+          rhythmScore: session.rhythmScore,
+          patterns: parsePatterns(session.patterns),
+        }));
+      } catch (error) {
+        console.error("Coach history lookup failed:", error);
+      }
     }
 
     const result = await generateAICoachFeedback({
@@ -79,30 +83,34 @@ export async function POST(request: NextRequest) {
 
     let session = null;
     if (choirId) {
-      session = await prisma.rehearsalSession.create({
-        data: {
-          choirId,
-          pieceId: pieceId || null,
-          memberId: memberId || null,
-          title: pieceTitle || "Practice Session",
-          pitchScore: pitchAnalysis?.accuracy ?? null,
-          rhythmScore: rhythmAnalysis?.rhythmScore ?? null,
-          pitchAnalysis: pitchAnalysis ? JSON.stringify(pitchAnalysis) : null,
-          rhythmAnalysis: rhythmAnalysis ? JSON.stringify(rhythmAnalysis) : null,
-          coachFeedback: result.feedback,
-          coachFeatures: JSON.stringify(result.features),
-          patterns: JSON.stringify([
-            ...(pitchAnalysis?.patterns ?? []),
-            ...(dynamicsAnalysis?.events ?? []).map(
-              (event: { type: string; description: string; severity: string }) => ({
-                type: event.type,
-                description: event.description,
-                severity: event.severity,
-              })
-            ),
-          ]),
-        },
-      });
+      try {
+        session = await prisma.rehearsalSession.create({
+          data: {
+            choirId,
+            pieceId: pieceId || null,
+            memberId: memberId || null,
+            title: pieceTitle || "Practice Session",
+            pitchScore: pitchAnalysis?.accuracy ?? null,
+            rhythmScore: rhythmAnalysis?.rhythmScore ?? null,
+            pitchAnalysis: pitchAnalysis ? JSON.stringify(pitchAnalysis) : null,
+            rhythmAnalysis: rhythmAnalysis ? JSON.stringify(rhythmAnalysis) : null,
+            coachFeedback: result.feedback,
+            coachFeatures: JSON.stringify(result.features),
+            patterns: JSON.stringify([
+              ...(pitchAnalysis?.patterns ?? []),
+              ...(dynamicsAnalysis?.events ?? []).map(
+                (event: { type: string; description: string; severity: string }) => ({
+                  type: event.type,
+                  description: event.description,
+                  severity: event.severity,
+                })
+              ),
+            ]),
+          },
+        });
+      } catch (error) {
+        console.error("Coach session save failed:", error);
+      }
     }
 
     return NextResponse.json({

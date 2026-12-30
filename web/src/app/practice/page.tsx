@@ -396,6 +396,14 @@ export default function PracticePage() {
   ) => {
     setLoadingCoach(true);
     try {
+      let choirIdValue: string | null = null;
+      let memberIdValue: string | null = null;
+      try {
+        choirIdValue = await getChoirId();
+        memberIdValue = await getMemberId();
+      } catch {
+        /* Coach still works without a persisted choir / member. */
+      }
       const res = await fetch("/api/coach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -406,11 +414,15 @@ export default function PracticePage() {
           pitchAnalysis: pitch,
           rhythmAnalysis: rhythm,
           dynamicsAnalysis: dynamics,
-          choirId: await getChoirId(),
-          memberId: await getMemberId(),
+          choirId: choirIdValue,
+          memberId: memberIdValue,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.feedback) {
+        setCoachFeedback("Unable to reach the vocal coach. Please try again.");
+        return;
+      }
       setCoachFeedback(data.feedback);
       setCoachSessionId(data.sessionId ?? null);
       setCoachFeatures(data.features ?? null);
@@ -421,7 +433,7 @@ export default function PracticePage() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            memberId: await getMemberId(),
+            memberId: memberIdValue,
             sessionId: data.sessionId,
             pitchScore: pitch.accuracy,
             rhythmScore: rhythm.rhythmScore,
@@ -437,23 +449,25 @@ export default function PracticePage() {
 
   const getChoirId = useCallback(async () => {
     const res = await fetch("/api/choir");
-    const data = await res.json();
-    const id = data.choir?.id ?? null;
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    const id = data?.choir?.id ?? null;
     setChoirId(id);
     return id;
   }, []);
 
   const getMemberId = useCallback(async () => {
     const meRes = await fetch("/api/auth/me");
-    const meData = await meRes.json();
-    if (meData.member?.id) {
+    const meData = await meRes.json().catch(() => null);
+    if (meData?.member?.id) {
       setMemberId(meData.member.id);
       return meData.member.id;
     }
     const res = await fetch("/api/choir");
-    const data = await res.json();
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
     const id =
-      data.choir?.members?.find(
+      data?.choir?.members?.find(
         (m: { email: string }) => m.email === "demo@hamelostudio.local"
       )?.id ?? null;
     setMemberId(id);
